@@ -6,6 +6,8 @@ import { randomBytes } from "node:crypto";
  * Gera os segredos locais que faltem (nunca vão para o Git: o .env está no .gitignore).
  */
 export function loadDotEnv(): void {
+  // No servidor (Docker), a configuração vem do ambiente do contentor e não há .env: não criar nem gerar nada.
+  if (!existsSync(".env") && process.env.DATABASE_URL) return;
   if (!existsSync(".env")) {
     copyFileSync(".env.example", ".env");
     console.log("[casa23] Criado .env a partir de .env.example");
