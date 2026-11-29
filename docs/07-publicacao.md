@@ -165,5 +165,13 @@ docker compose run --rm -it migrate pnpm admin:repor-2fa <email>   # telemóvel 
 ## 7. Quando falha
 
 - **Servidor, electricidade ou internet em baixo**: o site fica indisponível e o Airbnb deixa de receber o calendário (continua a mostrar o último que leu). Quando volta, os contentores arrancam sozinhos (`restart: unless-stopped`); o WSL e o Docker têm de arrancar com o Windows. Entretanto, bloquear à mão no Airbnb as reservas feitas no site que ele ainda não tenha.
+- **`error getting credentials` ao descarregar imagens** (com `UtilAcceptVsock … accept4 failed 110`): o Docker do WSL pede as credenciais ao Docker Desktop no Windows e essa ligação falha às vezes. O `publicar.sh` descarrega as imagens base com várias tentativas. Se mesmo assim falhar, descarregar sem o gestor de credenciais, com uma configuração à parte (a do Docker, partilhada com os outros projectos, não muda):
+  ```bash
+  mkdir -p ~/.docker-sem-credenciais
+  python3 -c "import json,os; c=json.load(open(os.path.expanduser('~/.docker/config.json'))); c.pop('credsStore',None); c.pop('credHelpers',None); json.dump(c,open(os.path.expanduser('~/.docker-sem-credenciais/config.json'),'w'))"
+  ln -sfn ~/.docker/cli-plugins ~/.docker-sem-credenciais/cli-plugins 2>/dev/null; ln -sfn ~/.docker/contexts ~/.docker-sem-credenciais/contexts 2>/dev/null
+  DOCKER_CONFIG=~/.docker-sem-credenciais docker pull postgres:18.7-alpine
+  ```
+  Depois correr de novo o `publicar.sh`.
 - **A app não arranca**: `docker compose logs --tail=100 migrate app`.
 - **502 / erro da Cloudflare**: `docker compose ps` (casa23-app tem de estar `healthy`) e `docker network inspect yourbox-network` (o cloudflared e a casa23-app têm de lá estar).

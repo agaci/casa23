@@ -38,6 +38,18 @@ if docker compose ps --status running --services 2>/dev/null | grep -qx db; then
   docker compose run --rm --no-deps backup agora
 fi
 
+# Imagens base guardadas no servidor antes de compilar. Com o Docker Desktop, cada descarga pede as
+# credenciais ao Windows e essa ligação falha às vezes ("error getting credentials"): tentar de novo.
+for imagem in node:24-alpine postgres:18.7-alpine; do
+  docker image inspect "$imagem" >/dev/null 2>&1 && continue
+  for tentativa in 1 2 3 4 5 6; do
+    ok "A descarregar $imagem (tentativa $tentativa)…"
+    docker pull -q "$imagem" && break
+    [ "$tentativa" = 6 ] && erro "Não foi possível descarregar $imagem. Ver docs/07-publicacao.md (Quando falha)."
+    sleep $((tentativa * 5))
+  done
+done
+
 ok "A compilar as imagens…"
 docker compose build
 
