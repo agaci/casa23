@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Imagem da Casa 23: app (site, dashboard e API). O worker (fase 5) usa a mesma imagem.
 # Compilada no servidor (WSL) pelo compose.yaml; ver docs/07-publicacao.md.
 
