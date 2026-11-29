@@ -1,0 +1,443 @@
+{
+  "manifesto": "fbe06e8b82db17cf",
+  "partilha": "/fotos/partilha.b2dd2de466.jpg",
+  "fotos": [
+    {
+      "id": "passadico",
+      "lugares": [
+        "topo"
+      ],
+      "foco": "50% 45%",
+      "alt": {
+        "pt": "Pôr do sol visto do passadiço na praia fluvial",
+        "en": "Sunset seen from the boardwalk at the river beach",
+        "es": "Puesta de sol vista desde la pasarela de la playa fluvial"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1449,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "passadico.b2dd2de466",
+        "desfocada": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC7ACHrH10Mj57nZ22XX2AA/pgsRXVeuwfau0dTNHLV+tkNmDmqFl2gR57i1gS4XkgoSiKhe98T60YExqgq14KLwRYRVtb1U9XeXlbyJDNO1DUvr8x8cQiUnjk206bfDs5ET8TbjTJ3xAn0tIhAAAA="
+      }
+    },
+    {
+      "id": "cozinha-mezanine",
+      "lugares": [
+        "casa",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Cozinha, sala de jantar e mezanine envidraçada",
+        "en": "Kitchen, dining area and glass-walled mezzanine",
+        "es": "Cocina, comedor y altillo acristalado"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1932,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "cozinha-mezanine.d15e1566b8",
+        "desfocada": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASoYABIAPu1srFEppaQiqAqpMB2JYwCw7A41+YNRwdQdOiQS2eeweEvIO6lDLz4AAP5LMZb2AjKIwHFOaEi04hvqWiDFZP4g46f9eap/JF2MQxINxDRb19/qZzJgRCZGXCR/k4u12btsoawvW21okWw82lFZLeMR64CWEMJIc5d65vL+PCZjSzJt3iABYh8mP6XPNtEACZWXlK6Qrfho8xDjj1T4sTFKCL4kE1yXpOm+iQAA"
+      }
+    },
+    {
+      "id": "jantar",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de jantar e cozinha branca",
+        "en": "Dining table and white kitchen",
+        "es": "Mesa de comedor y cocina blanca"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1932,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "jantar.acccadb61b",
+        "desfocada": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYABIAPu1srVCppiQiqAqpMB2JQBWFEAegAHhDDt3FhxhGSawPuk3XYe4KEAD+QSmPX8FM0juO/mvDNlqNTAHwtSfcOj/O066MkS6bVd8uCrQrgBZePg42B/0FiMUKRLVTJVsV2z0x+MOnswDa/mVZ5tUvJ/nFmy/Xfm5SfmIDFplReAtPaMxqOMsKU3STkEuJrhqhh8YtT2kI9X7b87gdYzjyxS1b7hfKK3Dx7AA="
+      }
+    },
+    {
+      "id": "sala",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "40% 60%",
+      "alt": {
+        "pt": "Sala de estar com sofás claros",
+        "en": "Living room with light-coloured sofas",
+        "es": "Salón con sofás claros"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1932,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "sala.becdebf121",
+        "desfocada": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASoYABIAPu1sqlGppaOiqAqpMB2JZQC7M49GAA54cBWamf0iMyz1IzZhSjoAtdkAAP6/XerwZYUSOhlsSqFjgnmwHSJAxMdxeXNWlxALD/hHFCx2V9Uuqp2iMht/fTHlYlTLnKRkWel4ithpIodN58dhIZRuXKxF8JtUyHjgnNOrfXGVlB7/JY9ES1/e5I90RxUO1XU6kKBEinuogmKD65WbcSpN7nGAAAA="
+      }
+    },
+    {
+      "id": "mezanine",
+      "lugares": [
+        "reserva"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mezanine envidraçada sobre a cozinha e a zona de jantar",
+        "en": "Glass-walled mezzanine above the kitchen and dining area",
+        "es": "Altillo acristalado sobre la cocina y el comedor"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1932,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "mezanine.6641076dc3",
+        "desfocada": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoYABIAPu1qrVEppaQiqAqpMB2JZQCnFywA1vik4nXPC6LZdfzRC6QCvfGHsAD7y8seOcCwsRX8vkfxM+tldcuqg7MxfB9aP2bvHK33cHM3bf/4ncpGD1t2g/N3Lcxkpqni1yzIhJErYmJMyGv5Er4uNgVtNg5G+yjFbmb5dI7uqF8Qfc6JSJP+9maKHme6K1eVSmbWBWy88LArZeXBgk1MkGT0yKB54H1WgbL1UBDsgwAA"
+      }
+    },
+    {
+      "id": "quarto-1",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 60%",
+      "alt": {
+        "pt": "Quarto em mezanine, com cama de casal e cabide de pé",
+        "en": "Mezzanine bedroom with a double bed and a clothes rack",
+        "es": "Dormitorio en altillo, con cama de matrimonio y perchero"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 4032,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "quarto-1.dd324ca0ff",
+        "desfocada": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBQCdASoYACAAPu1qqk8ppiOiMBgIATAdiWoAnTKEfgBpfc+f18KjRehqFrJhIi1DgAlRQAD9Gx6m86ZamtnvWcmAlmWmrrN8nyD584F87tD8sNNVLjqlq0Bw/YU80kg0eBDYz3oabkFsmmqPMB6KNSQFMFAhBd0rONMJ13nIS2plKHVXgrGz0DfVewA7I4v3vtcWs89XyefMF5hYNxnIDMmmYQ7K5XA2kAAA"
+      }
+    },
+    {
+      "id": "quarto-2",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 55%",
+      "alt": {
+        "pt": "Quarto em mezanine, com cama de casal, cabeceira de madeira e cestos na parede",
+        "en": "Mezzanine bedroom with a double bed, wooden headboard and baskets on the wall",
+        "es": "Dormitorio en altillo, con cama de matrimonio, cabecero de madera y cestas en la pared"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 2267,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "quarto-2.9a40728fb5",
+        "desfocada": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYABIAPu1ur1KppiQiqAgBMB2JYgCxHy/BRYaTl0PTunyHDIQ6KpT/rYAA/dJHgN2+qhZ0x11ZMBjN0aeoi6XjWF/nJKQ9JsLmtO4HscZWOJ91R2rhAB3N/exhvtJ6ky3bpb7CxhUMc+nfhrOIaj5/ZxmHn4mZXZZczPrP44fIXOy8GycSVY839gwTkoYY2luEAAAA"
+      }
+    },
+    {
+      "id": "casa-de-banho",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Casa de banho em mármore branco, com espelho redondo iluminado",
+        "en": "White marble bathroom with a round illuminated mirror",
+        "es": "Baño de mármol blanco con espejo redondo iluminado"
+      },
+      "imagem": {
+        "largura": 1536,
+        "altura": 2048,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440
+        ],
+        "base": "casa-de-banho.65cf922e02",
+        "desfocada": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoYACAAPuVepU2pJSOiMAwBIByJZQDM0B9hBRYopQGjiXZJrD3LIcETIlL6q4AA/bAYwIv80flfXQ9JzG8FNSmfGMU+ptutCEPmIuQ8WQM5aBKodDjDDIdEsogQwV1X4CG9xKviaUc3mcbFq71wq7lneDVbYskak2wDQ0cgtxR6GjNWglN6Z8AZSwoudPM2jKNwDRf90rCHW3G9twiKXIAA"
+      }
+    },
+    {
+      "id": "cozinha",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de jantar em madeira junto à cozinha",
+        "en": "Wooden dining table next to the kitchen",
+        "es": "Mesa de comedor de madera junto a la cocina"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 2267,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "cozinha.24c42bdcdb",
+        "desfocada": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBQCdASoYABIAPu1kq1AppSOisBgIATAdiWYAgNAC7I3T+fT7fma4+LHZrak1ev1UuYAA/NdkmpaS9nSutgPECvj5FNbCuYpKJTy0nVFSQGiuZQkfRuaRY+dbZcTdy26fRsvY+TAMrEesOcl4Bkk97yvXq28CBV8LuUO2m+ud7m1G+Qmp9PWFg/6fxOtNSUdUT6SqkQcSdxOP6ouX95q17IkdkR1a6OZ0p7EaL4zIqX6AAAA="
+      }
+    },
+    {
+      "id": "sala-televisao",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 60%",
+      "alt": {
+        "pt": "Móvel da televisão na sala, com quadros numa prateleira",
+        "en": "TV unit in the living room, with pictures on a shelf",
+        "es": "Mueble de la televisión en el salón, con cuadros en una repisa"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 4032,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "sala-televisao.8b8287ed18",
+        "desfocada": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoYACAAPu1mq06ppaQiKA1RMB2JZACdAEXf46YY+HMLs4iZUAyBEims+s3Ks64yAAD+8c7bpD9lKM5Ks4LSg4FGlEsiDJ9jYY7P0O8L11RJw5vB5O29qKRnbjk0f/8DI7d5qkNuTeauZOyh+a0pJlrTPMcW0fJbeYybVx6UaqmuKsmLB2p6jmuhd9GtvFRjIBws4keT5K7nh2MXKR9vqA3nOS2X0RF7RzetR20ftYalCQfYdydm6E16XaSYVswTLO7bY1kYQAA="
+      }
+    },
+    {
+      "id": "entrada",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Entrada com porta azul e prateleiras de madeira num nicho",
+        "en": "Entrance with a blue door and wooden shelves in an alcove",
+        "es": "Entrada con puerta azul y estantes de madera en un nicho"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 2267,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "entrada.4677738c93",
+        "desfocada": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoYABIAPu1orFEppaQiqAqpMB2JYgC/OBG3Ice/753EmI8wrwcgQToVAL2gAP6+hM5xFOSwiHhxZL6hvQWYeKh4W1oYEv5hqmZJBAnSVecI1wjM2sw1GZP8JzByEqKdZSiULRMVmEaIIDhQdNCldG4yPOdLIpc8WjKTNOAKLBVx1MUjY4J20KFGLAoAAA=="
+      }
+    },
+    {
+      "id": "quarto-1-vista",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Vista de um dos quartos em mezanine, sobre o resguardo de vidro",
+        "en": "View from one of the mezzanine bedrooms over the glass balustrade",
+        "es": "Vista desde uno de los dormitorios en altillo sobre la barandilla de cristal"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 4032,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "quarto-1-vista.1881254664",
+        "desfocada": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoYACAAPuFUpU2opCOiN/qoARAcCWYAnTlBVgAxV1pkNG7YWQ6CBEYuMcgAgefIkqNf0CDI7Mu6iLKCF4vDXCCBuVTJAOhWzXuLN2mpfm7NwnYozB4GRokipA+/Wd5t+czZe+ydz4JiN8gv9zOsnEoOVr4EvjksfiNUT5c98gzPJHIujwYy74AIgQjdfASadIG5gYRTTiTFZR+Hmhj5AAAA"
+      }
+    },
+    {
+      "id": "quarto-2-detalhe",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de cabeceira com candeeiro aceso e cestos decorativos na parede",
+        "en": "Bedside table with a lit lamp and decorative baskets on the wall",
+        "es": "Mesita de noche con lámpara encendida y cestas decorativas en la pared"
+      },
+      "imagem": {
+        "largura": 3024,
+        "altura": 4032,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "quarto-2-detalhe.7f13d388e6",
+        "desfocada": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYACAAPu1mqE2ppaOiMAgBMB2JQAAA/EYu+BixBhc82IYAAPDhgEJK0rI3q3HnXZbghM0IYyB8cwHUA7/yGe+eJZKRMVaSUlKu3Qv7yZ8AODueG2fwAmTQFRXrnNNJ4RAgN2QRq8I2ziAmT8eIznlwgZAjbRljC5jMx8yWflOUtP2MCAAAAA=="
+      }
+    },
+    {
+      "id": "casa-de-banho-tecto",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Casa de banho com tecto inclinado e armário de vidro",
+        "en": "Bathroom with a sloping ceiling and a glass-fronted cabinet",
+        "es": "Baño con techo inclinado y armario de cristal"
+      },
+      "imagem": {
+        "largura": 720,
+        "altura": 960,
+        "larguras": [
+          480
+        ],
+        "base": "casa-de-banho-tecto.ada88c0698",
+        "desfocada": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoYACAAPu1urlIppiQiqAgBMB2JZwC9WD+MPVBd5/nQ01VUbhaN2anXKAAA/vVGmuMZFJk4GxcU5LZ+3bp+sGgI5HsS3SuvBfhmVvs4qq/oz3+4nxd7lqm+3xF7XSrz+MLoHMgpQamfN+ZLUC0XbYkWPet/GFIIXSTAXO9BD+AFmbwlSccLhueBllLwu1DsgujUPVELcYOFwjv0GXFOQAAA"
+      }
+    },
+    {
+      "id": "agua",
+      "lugares": [
+        "agua"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Areal e água calma da praia fluvial ao fim do dia",
+        "en": "Sand and calm water at the river beach at the end of the day",
+        "es": "Arena y agua tranquila de la playa fluvial al final del día"
+      },
+      "imagem": {
+        "largura": 2576,
+        "altura": 1449,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "agua.a0b8f55687",
+        "desfocada": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JZQCdMoADUEyTYi7EVpOEMgD+r3Et3aTTVNrk9V4mcqDLKj3GPX+TFEJ0MkzVRpQXL91eHDoMMWEUROa2miymI5RS1f9FX19EuUPgzW1+zF87MyqCFHVwAAA="
+      }
+    },
+    {
+      "id": "mina",
+      "lugares": [
+        "mina"
+      ],
+      "foco": "50% 45%",
+      "alt": {
+        "pt": "Ruínas mineiras refletidas na água, sob céu limpo",
+        "en": "Mining ruins reflected in the water under a clear sky",
+        "es": "Ruinas mineras reflejadas en el agua bajo un cielo despejado"
+      },
+      "imagem": {
+        "largura": 827,
+        "altura": 777,
+        "larguras": [
+          480,
+          768
+        ],
+        "base": "mina.629c7427b7",
+        "desfocada": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAQBgCdASoYABcAPu1irFAppSQisBgIATAdiWwAnTKDj/r4Db/wCGWMpo49W5IhE1Ata7g2iR44Z/gAhKmD7+W00h94Iu1IjW0796LoyM7vmafaojmN0nEkOgqcHSCmN+A3e0S3ebRppXNKlXYXiQ7NqOx0m/Uqq/ZVlu1w94Vfgf2MyeMIfDbbXattTcJHM7XRf3h3n/Ec5Xb27gpUPV0iRgUMQ4RoLjVCs7JwAYlWocOYQ5Qt/VCohX6sXWxLLVAAAA=="
+      }
+    },
+    {
+      "id": "natureza",
+      "lugares": [
+        "natureza"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Arco de pedra em ruínas, de noite, com árvores ao fundo",
+        "en": "Ruined stone arch at night, with trees beyond",
+        "es": "Arco de piedra en ruinas, de noche, con árboles al fondo"
+      },
+      "imagem": {
+        "largura": 5184,
+        "altura": 3456,
+        "larguras": [
+          480,
+          768,
+          1080,
+          1440,
+          1920,
+          2560
+        ],
+        "base": "natureza.a0db932b3c",
+        "desfocada": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCw7CHEixQc1PgiDjAAAP7p7jCChIi7xTzAs4q8e1visS9hkYw+5d++ojyU9+O5bQRkrTMEiCflzCBoAA=="
+      }
+    }
+  ]
+}

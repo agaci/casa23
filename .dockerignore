@@ -1,0 +1,15 @@
+.git
+.next
+.data
+node_modules
+.env
+.env.*
+!.env.example
+design
+docs
+fotos
+tests
+test-results
+playwright-report
+blob-report
+*.md

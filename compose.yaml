@@ -1,0 +1,169 @@
+# Casa 23 no servidor (WSL, Docker). Guia completo: docs/07-publicacao.md.
+#
+#   ./scripts/servidor/publicar.sh        (git pull, cópia da base de dados, build, arranque)
+#
+# Caminho: navegador → Cloudflare (HTTPS) → túnel (contentor cloudflared) → casa23-app:3000, na rede
+# Docker "yourbox-network", já existente e partilhada com os outros projectos. A app NÃO publica portas:
+# de fora do Docker só se chega a ela pela Cloudflare. A base de dados, o worker e as cópias ficam numa
+# rede interna própria, sem saída para a internet.
+#
+# Segredos e configuração: ficheiro .env nesta pasta (modelo em .env.producao.example; nunca no Git).
+# Em desenvolvimento não se usa Docker: `pnpm dev`.
+
+name: casa23
+
+x-registos: &registos
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-endurecido: &endurecido
+  init: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    container_name: casa23-db
+    environment:
+      POSTGRES_USER: casa23
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: casa23
+    volumes:
+      # Postgres 18: o volume é /var/lib/postgresql (não .../data).
+      - db-data:/var/lib/postgresql
+    networks:
+      - interna
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U casa23 -d casa23"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    shm_size: 128m
+    mem_limit: 512m
+    restart: unless-stopped
+    <<: *registos
+
+  # Migrações da base de dados: correm uma vez antes da app (e em cada publicação).
+  # Também serve para os comandos de administração (ver docs/07-publicacao.md):
+  #   docker compose run --rm -it migrate pnpm admin:criar <email> "<nome>"
+  migrate:
+    build:
+      context: .
+      target: migrator
+      args:
+        SITE_URL: ${SITE_URL:?Definir SITE_URL no .env}
+    image: casa23-migrate:latest
+    container_name: casa23-migrate
+    environment:
+      DATABASE_URL: postgres://casa23:${POSTGRES_PASSWORD}@db:5432/casa23
+      SITE_URL: ${SITE_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Definir BETTER_AUTH_SECRET no .env}
+    networks:
+      - interna
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    <<: *registos
+
+  app:
+    build:
+      context: .
+      target: runner
+      args:
+        SITE_URL: ${SITE_URL}
+    image: casa23-app:latest
+    container_name: casa23-app
+    environment:
+      DATABASE_URL: postgres://casa23:${POSTGRES_PASSWORD}@db:5432/casa23
+      SITE_URL: ${SITE_URL}
+      SEGREDO_TOKENS: ${SEGREDO_TOKENS:?Definir SEGREDO_TOKENS no .env}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      TAREFAS_SEGREDO: ${TAREFAS_SEGREDO:?Definir TAREFAS_SEGREDO no .env}
+      SIBA_CHAVE: ${SIBA_CHAVE:?Definir SIBA_CHAVE no .env (com uma cópia guardada à parte das cópias de segurança)}
+      EMAIL_TRANSPORTE: ${EMAIL_TRANSPORTE:-resend}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_REMETENTE: ${EMAIL_REMETENTE:-}
+      # Atrás da Cloudflare, o IP real do visitante vem neste cabeçalho (limites de tentativas).
+      IP_CABECALHO: cf-connecting-ip
+    networks:
+      - interna
+      - yourbox-network
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # Endurecimento: sistema de ficheiros só de leitura, sem privilégios extra.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    mem_limit: 768m
+    restart: unless-stopped
+    <<: [*endurecido, *registos]
+
+  # Tarefas agendadas de 5 em 5 minutos (prazos, Airbnb, lembretes, emails, SIBA, conservação).
+  # Só faz POST a http://app:3000/api/tarefas, pela rede interna.
+  worker:
+    # A mesma imagem da app (compilada pelo serviço app; nunca vem do Docker Hub).
+    image: casa23-app:latest
+    pull_policy: never
+    container_name: casa23-worker
+    command: ["node", "worker.mjs"]
+    environment:
+      APP_URL: http://app:3000
+      TAREFAS_SEGREDO: ${TAREFAS_SEGREDO}
+    networks:
+      - interna
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    read_only: true
+    mem_limit: 128m
+    restart: unless-stopped
+    <<: [*endurecido, *registos]
+
+  # Cópia diária da base de dados, cifrada, para a pasta BACKUP_DIR (o NAS montado no WSL).
+  backup:
+    build:
+      context: .
+      dockerfile: docker/backup.Dockerfile
+    image: casa23-backup:latest
+    container_name: casa23-backup
+    environment:
+      PGHOST: db
+      PGUSER: casa23
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: casa23
+      BACKUP_CHAVE: ${BACKUP_CHAVE:?Definir BACKUP_CHAVE no .env (com uma cópia guardada à parte)}
+      BACKUP_DIAS: ${BACKUP_DIAS:-30}
+      BACKUP_HORA: ${BACKUP_HORA:-04:15}
+      TZ: Europe/Lisbon
+    volumes:
+      - ${BACKUP_DIR:?Definir BACKUP_DIR no .env (pasta do NAS)}:/backups
+    networks:
+      - interna
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    restart: unless-stopped
+    <<: *registos
+
+networks:
+  # Rede interna da Casa 23 (base de dados, worker, cópias): sem acesso à internet.
+  interna:
+    internal: true
+  # Rede já existente no servidor (cloudflared, nginx-proxy-manager, outros projectos).
+  yourbox-network:
+    external: true
+
+volumes:
+  db-data:

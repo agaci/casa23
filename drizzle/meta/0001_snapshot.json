@@ -1,0 +1,970 @@
+{
+  "id": "834f3742-7e2e-4c97-b126-aa39ab69c627",
+  "prevId": "2ed6ecb6-8501-4e27-a44a-6e5db700787a",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.bloqueios": {
+      "name": "bloqueios",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "entrada": {
+          "name": "entrada",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saida": {
+          "name": "saida",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "bloqueios_datas": {
+          "name": "bloqueios_datas",
+          "value": "\"bloqueios\".\"saida\" > \"bloqueios\".\"entrada\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.definicoes": {
+      "name": "definicoes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "modalidade": {
+          "name": "modalidade",
+          "type": "modalidade",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'A'"
+        },
+        "prazo_resposta_min": {
+          "name": "prazo_resposta_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1440
+        },
+        "prazo_pagamento_online_min": {
+          "name": "prazo_pagamento_online_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 30
+        },
+        "prazo_pagamento_min": {
+          "name": "prazo_pagamento_min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 2880
+        },
+        "cancelamento_automatico": {
+          "name": "cancelamento_automatico",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "hora_entrada": {
+          "name": "hora_entrada",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'16:00'"
+        },
+        "hora_saida": {
+          "name": "hora_saida",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'11:00'"
+        },
+        "estadia_minima": {
+          "name": "estadia_minima",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 2
+        },
+        "antecedencia_dias": {
+          "name": "antecedencia_dias",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "horizonte_meses": {
+          "name": "horizonte_meses",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 12
+        },
+        "reembolso_total_dias": {
+          "name": "reembolso_total_dias",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 7
+        },
+        "preco_base_cent": {
+          "name": "preco_base_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "preco_fim_de_semana_cent": {
+          "name": "preco_fim_de_semana_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limpeza_cent": {
+          "name": "limpeza_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "taxa_turistica_activa": {
+          "name": "taxa_turistica_activa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "actualizado_em": {
+          "name": "actualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "definicoes_uma_linha": {
+          "name": "definicoes_uma_linha",
+          "value": "\"definicoes\".\"id\" = 1"
+        },
+        "definicoes_precos_validos": {
+          "name": "definicoes_precos_validos",
+          "value": "coalesce(\"definicoes\".\"preco_base_cent\", 0) >= 0 and coalesce(\"definicoes\".\"preco_fim_de_semana_cent\", 0) >= 0 and coalesce(\"definicoes\".\"limpeza_cent\", 0) >= 0"
+        },
+        "definicoes_horas": {
+          "name": "definicoes_horas",
+          "value": "\"definicoes\".\"hora_entrada\" ~ '^[0-2][0-9]:[0-5][0-9]$' and \"definicoes\".\"hora_saida\" ~ '^[0-2][0-9]:[0-5][0-9]$'"
+        },
+        "definicoes_limites": {
+          "name": "definicoes_limites",
+          "value": "\"definicoes\".\"estadia_minima\" >= 1 and \"definicoes\".\"antecedencia_dias\" >= 0 and \"definicoes\".\"horizonte_meses\" between 1 and 24 and \"definicoes\".\"reembolso_total_dias\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.epocas": {
+      "name": "epocas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periodo": {
+          "name": "periodo",
+          "type": "daterange",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "preco_noite_cent": {
+          "name": "preco_noite_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estadia_minima": {
+          "name": "estadia_minima",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "epocas_preco": {
+          "name": "epocas_preco",
+          "value": "\"epocas\".\"preco_noite_cent\" >= 0"
+        },
+        "epocas_minimo": {
+          "name": "epocas_minimo",
+          "value": "\"epocas\".\"estadia_minima\" is null or \"epocas\".\"estadia_minima\" >= 1"
+        },
+        "epocas_periodo": {
+          "name": "epocas_periodo",
+          "value": "not isempty(\"epocas\".\"periodo\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.historico": {
+      "name": "historico",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "reserva_id": {
+          "name": "reserva_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "quando": {
+          "name": "quando",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "evento": {
+          "name": "evento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "detalhe": {
+          "name": "detalhe",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "historico_reserva": {
+          "name": "historico_reserva",
+          "columns": [
+            {
+              "expression": "reserva_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "quando",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "historico_reserva_id_reservas_id_fk": {
+          "name": "historico_reserva_id_reservas_id_fk",
+          "tableFrom": "historico",
+          "tableTo": "reservas",
+          "columnsFrom": [
+            "reserva_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.hospedes": {
+      "name": "hospedes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "telemovel": {
+          "name": "telemovel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pais": {
+          "name": "pais",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ocupacoes": {
+      "name": "ocupacoes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "periodo": {
+          "name": "periodo",
+          "type": "daterange",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_ocupacao",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reserva_id": {
+          "name": "reserva_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bloqueio_id": {
+          "name": "bloqueio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "activa": {
+          "name": "activa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "criada_em": {
+          "name": "criada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "ocupacoes_reserva": {
+          "name": "ocupacoes_reserva",
+          "columns": [
+            {
+              "expression": "reserva_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "ocupacoes_reserva_id_reservas_id_fk": {
+          "name": "ocupacoes_reserva_id_reservas_id_fk",
+          "tableFrom": "ocupacoes",
+          "tableTo": "reservas",
+          "columnsFrom": [
+            "reserva_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ocupacoes_bloqueio_id_bloqueios_id_fk": {
+          "name": "ocupacoes_bloqueio_id_bloqueios_id_fk",
+          "tableFrom": "ocupacoes",
+          "tableTo": "bloqueios",
+          "columnsFrom": [
+            "bloqueio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ocupacoes_periodo": {
+          "name": "ocupacoes_periodo",
+          "value": "not isempty(\"ocupacoes\".\"periodo\")"
+        },
+        "ocupacoes_origem": {
+          "name": "ocupacoes_origem",
+          "value": "(\"ocupacoes\".\"tipo\" = 'reserva' and \"ocupacoes\".\"reserva_id\" is not null) or (\"ocupacoes\".\"tipo\" = 'bloqueio' and \"ocupacoes\".\"bloqueio_id\" is not null) or \"ocupacoes\".\"tipo\" = 'airbnb'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.pagamentos": {
+      "name": "pagamentos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "reserva_id": {
+          "name": "reserva_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor_cent": {
+          "name": "valor_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "meio": {
+          "name": "meio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "referencia": {
+          "name": "referencia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recebido_em": {
+          "name": "recebido_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "pagamentos_reserva": {
+          "name": "pagamentos_reserva",
+          "columns": [
+            {
+              "expression": "reserva_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "pagamentos_reserva_id_reservas_id_fk": {
+          "name": "pagamentos_reserva_id_reservas_id_fk",
+          "tableFrom": "pagamentos",
+          "tableTo": "reservas",
+          "columnsFrom": [
+            "reserva_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.precos_dia": {
+      "name": "precos_dia",
+      "schema": "",
+      "columns": {
+        "dia": {
+          "name": "dia",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "preco_cent": {
+          "name": "preco_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exemplo": {
+          "name": "exemplo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "precos_dia_preco": {
+          "name": "precos_dia_preco",
+          "value": "\"precos_dia\".\"preco_cent\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.reservas": {
+      "name": "reservas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "codigo": {
+          "name": "codigo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'C23-' || lpad(nextval('reservas_codigo_seq')::text, 4, '0')"
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hospede_id": {
+          "name": "hospede_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entrada": {
+          "name": "entrada",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saida": {
+          "name": "saida",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hospedes": {
+          "name": "hospedes",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "estado_reserva",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_pagamento": {
+          "name": "estado_pagamento",
+          "type": "estado_pagamento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'por_pagar'"
+        },
+        "modalidade": {
+          "name": "modalidade",
+          "type": "modalidade",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origem": {
+          "name": "origem",
+          "type": "origem_reserva",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idioma": {
+          "name": "idioma",
+          "type": "idioma",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pt'"
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_cent": {
+          "name": "total_cent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "linhas_preco": {
+          "name": "linhas_preco",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "condicoes": {
+          "name": "condicoes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mensagem": {
+          "name": "mensagem",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notas": {
+          "name": "notas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numero_factura": {
+          "name": "numero_factura",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "chave_idempotencia": {
+          "name": "chave_idempotencia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criada_em": {
+          "name": "criada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizada_em": {
+          "name": "actualizada_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "reservas_estado_prazo": {
+          "name": "reservas_estado_prazo",
+          "columns": [
+            {
+              "expression": "estado",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "prazo",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "reservas_entrada": {
+          "name": "reservas_entrada",
+          "columns": [
+            {
+              "expression": "entrada",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "reservas_hospede_id_hospedes_id_fk": {
+          "name": "reservas_hospede_id_hospedes_id_fk",
+          "tableFrom": "reservas",
+          "tableTo": "hospedes",
+          "columnsFrom": [
+            "hospede_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "reservas_codigo_unique": {
+          "name": "reservas_codigo_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "codigo"
+          ]
+        },
+        "reservas_token_hash_unique": {
+          "name": "reservas_token_hash_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token_hash"
+          ]
+        },
+        "reservas_chave_idempotencia_unique": {
+          "name": "reservas_chave_idempotencia_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "chave_idempotencia"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "reservas_datas": {
+          "name": "reservas_datas",
+          "value": "\"reservas\".\"saida\" > \"reservas\".\"entrada\""
+        },
+        "reservas_hospedes": {
+          "name": "reservas_hospedes",
+          "value": "\"reservas\".\"hospedes\" between 1 and 6"
+        },
+        "reservas_total": {
+          "name": "reservas_total",
+          "value": "\"reservas\".\"total_cent\" is null or \"reservas\".\"total_cent\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.estado_pagamento": {
+      "name": "estado_pagamento",
+      "schema": "public",
+      "values": [
+        "por_pagar",
+        "pago",
+        "reembolso_parcial",
+        "reembolsado"
+      ]
+    },
+    "public.estado_reserva": {
+      "name": "estado_reserva",
+      "schema": "public",
+      "values": [
+        "pendente",
+        "em_pagamento",
+        "confirmada",
+        "concluida",
+        "recusada",
+        "expirada",
+        "cancelada"
+      ]
+    },
+    "public.idioma": {
+      "name": "idioma",
+      "schema": "public",
+      "values": [
+        "pt",
+        "en",
+        "es"
+      ]
+    },
+    "public.modalidade": {
+      "name": "modalidade",
+      "schema": "public",
+      "values": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "public.origem_reserva": {
+      "name": "origem_reserva",
+      "schema": "public",
+      "values": [
+        "site",
+        "manual",
+        "airbnb"
+      ]
+    },
+    "public.tipo_ocupacao": {
+      "name": "tipo_ocupacao",
+      "schema": "public",
+      "values": [
+        "reserva",
+        "bloqueio",
+        "airbnb"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {
+    "public.reservas_codigo_seq": {
+      "name": "reservas_codigo_seq",
+      "schema": "public",
+      "increment": "1",
+      "startWith": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "cache": "1",
+      "cycle": false
+    }
+  },
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

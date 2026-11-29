@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícone provisório (sem logótipo definido): Eucalipto com "23" em Cal. Ver docs/06-por-preencher.md -->
+  <rect width="64" height="64" rx="14" fill="#3e4a38"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" fill="#f7f5f0">23</text>
+</svg>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Painel · Definições</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3E4A38}a:hover{color:#1D1F1C}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 1320px; box-sizing: border-box; display: flex; flex-direction: column; background: #F7F5F0; color: #1D1F1C; font-family: Manrope, sans-serif; font-size: 15px; line-height: 1.5">
+  <div style="flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 30px">Definições</h1>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend style="font-weight: 700; font-size: 16px; padding: 0 0 8px">Como se reserva no site</legend>
+      <label style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 2px solid #3E4A38; border-radius: 16px; padding: 14px"><input type="radio" name="modo" checked style="width: 22px; height: 22px; margin: 0; accent-color: #3E4A38"><span><strong>A · Pedido com confirmação</strong><br><span style="color: #4A4D47">Aceita ou recusa em 24 horas.</span></span></label>
+      <label style="display: flex; gap: 12px; align-items: flex-start; background: #EFEBE2; border: 2px solid #D9C7A7; border-radius: 16px; padding: 14px"><input type="radio" name="modo" disabled style="width: 22px; height: 22px; margin: 0"><span><strong>B · Imediata, pagamento online</strong><br><span style="color: #4A4D47">Versão 2. Requer pagamento online configurado. Retenção de 30 minutos.</span></span></label>
+      <label style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 2px solid #D9C7A7; border-radius: 16px; padding: 14px"><input type="radio" name="modo" style="width: 22px; height: 22px; margin: 0; accent-color: #3E4A38"><span><strong>C · Imediata, pagamento posterior</strong><br><span style="color: #4A4D47">Confirma logo. 48 horas para pagar.</span></span></label>
+      <div style="font-size: 13px; color: #4A4D47">A mudança aplica-se só a novas reservas.</div>
+    </fieldset>
+    
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <strong>Sincronização com o Airbnb</strong>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Calendário do Airbnb (importar)<input type="url" placeholder="Colar a ligação iCal" style="height: 44px; border: 1px solid #8A8C82; border-radius: 10px; padding: 0 12px; font: 15px Manrope, sans-serif"></label>
+      <div style="font-size: 14px">Calendário da Casa 23 (colar no Airbnb)</div>
+      <button type="button" style="min-height: 44px; border: 2px solid #3E4A38; border-radius: 999px; background: transparent; color: #1D1F1C; font: 700 14px Manrope, sans-serif">Copiar ligação secreta</button>
+      <div style="font-size: 13px; color: #4A4D47">Última leitura: 27 Nov, 23:30, com sucesso (exemplo)</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #E9E0CE"><span>Entrada e saída</span><strong>16h · 11h</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #E9E0CE"><span>Cancelamento</span><strong>Total até 7 dias</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #E9E0CE"><span>Dados da casa e RNAL</span><strong>Por preencher</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid #E9E0CE"><span>Emails</span><strong>PT · EN · ES</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 13px 0"><span>Avaliações</span><strong>Nenhuma</strong></div>
+    </div>
+  </div>
+  <nav style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #D9C7A7; padding: 8px 6px 14px; text-align: center; font-size: 12px; font-weight: 700">
+    <a href="Painel-Hoje.html" style="padding: 13px 0; text-decoration: none; color: #1D1F1C">Hoje</a>
+    <a href="Painel-Calendario.html" style="padding: 13px 0; text-decoration: none; color: #1D1F1C">Calendário</a>
+    <a href="Painel-Reservas.html" style="padding: 13px 0; text-decoration: none; color: #1D1F1C">Reservas</a>
+    <a href="Painel-Precos.html" style="padding: 13px 0; text-decoration: none; color: #1D1F1C">Preços</a>
+    <a href="Painel-Definicoes.html" style="padding: 13px 0; border-radius: 12px; text-decoration: none; background: #3E4A38; color: #FFFFFF">Definições</a>
+  </nav>
+</div>
+</body>
+</html>

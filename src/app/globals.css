@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Tokens de desenho da Casa 23: único sítio onde se definem cores, tipos e forma.
+ * Fonte: docs/01-produto-e-identidade.md. Não usar valores soltos nos componentes.
+ */
+
+/* Sem modo escuro: a variante existe só porque os componentes shadcn a referem. */
+@custom-variant dark (&:is(.dark *));
+
+/* static: todas as variáveis ficam disponíveis em CSS (var(--color-...)), mesmo sem classe que as use. */
+@theme static {
+  /* Paleta (classes: bg-cal, text-carvao, border-areia, ...) */
+  --color-cal: #f7f5f0; /* fundo */
+  --color-areia: #d9c7a7; /* linhas, destaques suaves */
+  --color-areia-clara: #e9e0ce; /* blocos suaves */
+  --color-madeira: #b78757; /* decorativo; nunca texto sobre fundo claro */
+  --color-carvao: #1d1f1c; /* texto, rodapé */
+  --color-texto-secundario: #4a4d47; /* texto de apoio */
+  --color-eucalipto: #3e4a38; /* secções escuras, navegação activa, confirmados */
+  --color-eucalipto-escuro: #2f392a; /* espaços de fotografia sobre Eucalipto (maqueta) */
+  --color-poente: #a4551f; /* botão principal, com texto branco */
+  --color-poente-escuro: #8f4719; /* prazos a terminar */
+  --color-albufeira: #b0c5db; /* mapa, reservas Airbnb */
+  --color-ocupado: #efebe2; /* fundo de dias indisponíveis */
+  --color-ocupado-texto: #66685f; /* texto de dias indisponíveis (riscado) */
+  --color-contorno: #8a8c82; /* contorno de campos */
+
+  /* Forma: cantos de 10 a 24 px; botões principais em pílula (rounded-full) */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* Alvo de toque mínimo */
+  --spacing-toque: 44px;
+}
+
+@theme inline {
+  /* Tipos de letra (variáveis criadas por next/font em src/app/fonts.ts) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Papéis semânticos usados pelos componentes shadcn/ui */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 12px;
+
+  --background: var(--color-cal);
+  --foreground: var(--color-carvao);
+  --card: #ffffff;
+  --card-foreground: var(--color-carvao);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-carvao);
+  --primary: var(--color-poente);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-areia-clara);
+  --secondary-foreground: var(--color-carvao);
+  --muted: var(--color-ocupado);
+  --muted-foreground: var(--color-texto-secundario);
+  --accent: var(--color-areia-clara);
+  --accent-foreground: var(--color-carvao);
+  /* A paleta não tem vermelho: acções destrutivas usam o Poente escuro. */
+  --destructive: var(--color-poente-escuro);
+  --border: var(--color-areia);
+  --input: var(--color-contorno);
+  --ring: var(--color-eucalipto);
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--color-carvao);
+  --sidebar-primary: var(--color-eucalipto);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--color-areia-clara);
+  --sidebar-accent-foreground: var(--color-carvao);
+  --sidebar-border: var(--color-areia);
+  --sidebar-ring: var(--color-eucalipto);
+}
+
+/*
+ * Tom comum a todas as fotografias, mudado no painel (Definições › Fotografias).
+ * O valor vem da base de dados (TomFotos no layout); este é o inicial (TOM_FOTOS_INICIAL), usado até chegar.
+ */
+@utility foto-tom {
+  filter: var(--foto-filtro, brightness(100%) contrast(105%) saturate(95%) sepia(8%));
+}
+
+/* Véu escuro sobre fotografias com texto por cima (maqueta: topo). */
+@utility veu-foto {
+  background: linear-gradient(180deg, rgb(20 20 18 / 0) 30%, rgb(20 20 18 / 0.74) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    font-weight: 400;
+  }
+  a {
+    color: var(--color-eucalipto);
+  }
+  a:hover {
+    color: var(--color-carvao);
+  }
+}

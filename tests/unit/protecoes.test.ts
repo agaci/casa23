@@ -1,0 +1,35 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+
+const { dentroDoLimite, limparLimites } = await import("@/servidor/limite");
+const { transporteDoAmbiente } = await import("@/emails/envio");
+
+describe("limite de pedidos por visitante", () => {
+  it("5 por hora; a seguir recusa; passada a hora volta a aceitar", () => {
+    limparLimites();
+    const t0 = Date.UTC(2026, 10, 28, 12);
+    for (let i = 0; i < 5; i++) expect(dentroDoLimite("ip:1", t0 + i)).toBe(true);
+    expect(dentroDoLimite("ip:1", t0 + 10)).toBe(false);
+    expect(dentroDoLimite("ip:2", t0 + 10)).toBe(true); // outro visitante não é afectado
+    expect(dentroDoLimite("ip:1", t0 + 60 * 60 * 1000 + 1)).toBe(true);
+  });
+});
+
+describe("transporte de email", () => {
+  it("por omissão nenhum email sai: ficam em ficheiros", () => {
+    const antes = process.env.EMAIL_TRANSPORTE;
+    delete process.env.EMAIL_TRANSPORTE;
+    expect(transporteDoAmbiente().nome).toBe("ficheiro");
+    process.env.EMAIL_TRANSPORTE = antes;
+  });
+
+  it("resend sem chave nem remetente recusa arrancar", () => {
+    const antes = { ...process.env };
+    process.env.EMAIL_TRANSPORTE = "resend";
+    delete process.env.RESEND_API_KEY;
+    expect(() => transporteDoAmbiente()).toThrow(/RESEND_API_KEY/);
+    process.env = antes;
+  });
+});

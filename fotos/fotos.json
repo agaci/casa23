@@ -1,0 +1,232 @@
+{
+  "_leia-me": "Lista das fotografias do site. Para acrescentar ou trocar: pôr o ficheiro nesta pasta, preencher 'ficheiro' e os textos alternativos (pt, en, es), e correr `pnpm fotos`. Um espaço com 'ficheiro': null aparece no site como espaço reservado. Lugares: topo, casa, galeria (página principal, pela ordem desta lista), galeria-completa (página A Casa), agua, mina, natureza, reserva. 'foco' é o enquadramento ao recortar (CSS object-position). O tom comum a todas as fotografias (brilho, contraste, saturação, calor) muda-se no painel, em Definições › Fotografias. 'ajuste' numa fotografia grava um efeito só nela (brilho, saturacao, calor, contraste, mate, vinheta: ver src/content/fotos-esquema.ts). O original nunca é alterado.",
+  "fotos": [
+    {
+      "id": "passadico",
+      "ficheiro": "IMG_20250829_195325.jpg",
+      "lugares": [
+        "topo"
+      ],
+      "foco": "50% 45%",
+      "alt": {
+        "pt": "Pôr do sol visto do passadiço na praia fluvial",
+        "en": "Sunset seen from the boardwalk at the river beach",
+        "es": "Puesta de sol vista desde la pasarela de la playa fluvial"
+      }
+    },
+    {
+      "id": "cozinha-mezanine",
+      "ficheiro": "IMG_20250921_183509.jpg",
+      "lugares": [
+        "casa",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Cozinha, sala de jantar e mezanine envidraçada",
+        "en": "Kitchen, dining area and glass-walled mezzanine",
+        "es": "Cocina, comedor y altillo acristalado"
+      }
+    },
+    {
+      "id": "jantar",
+      "ficheiro": "IMG_20250921_183455.jpg",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de jantar e cozinha branca",
+        "en": "Dining table and white kitchen",
+        "es": "Mesa de comedor y cocina blanca"
+      }
+    },
+    {
+      "id": "sala",
+      "ficheiro": "IMG_20250921_183431.jpg",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "40% 60%",
+      "alt": {
+        "pt": "Sala de estar com sofás claros",
+        "en": "Living room with light-coloured sofas",
+        "es": "Salón con sofás claros"
+      }
+    },
+    {
+      "id": "mezanine",
+      "ficheiro": "IMG_20250921_183536.jpg",
+      "lugares": [
+        "reserva"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mezanine envidraçada sobre a cozinha e a zona de jantar",
+        "en": "Glass-walled mezzanine above the kitchen and dining area",
+        "es": "Altillo acristalado sobre la cocina y el comedor"
+      }
+    },
+    {
+      "id": "quarto-1",
+      "ficheiro": "quarto 1.2.jpg",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 60%",
+      "alt": {
+        "pt": "Quarto em mezanine, com cama de casal e cabide de pé",
+        "en": "Mezzanine bedroom with a double bed and a clothes rack",
+        "es": "Dormitorio en altillo, con cama de matrimonio y perchero"
+      }
+    },
+    {
+      "id": "quarto-2",
+      "ficheiro": "quarto 2.2.jpg",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 55%",
+      "alt": {
+        "pt": "Quarto em mezanine, com cama de casal, cabeceira de madeira e cestos na parede",
+        "en": "Mezzanine bedroom with a double bed, wooden headboard and baskets on the wall",
+        "es": "Dormitorio en altillo, con cama de matrimonio, cabecero de madera y cestas en la pared"
+      }
+    },
+    {
+      "id": "casa-de-banho",
+      "ficheiro": "casa de banho.jpg",
+      "lugares": [
+        "galeria",
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Casa de banho em mármore branco, com espelho redondo iluminado",
+        "en": "White marble bathroom with a round illuminated mirror",
+        "es": "Baño de mármol blanco con espejo redondo iluminado"
+      }
+    },
+    {
+      "id": "cozinha",
+      "ficheiro": "IMG_5367.jpg",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de jantar em madeira junto à cozinha",
+        "en": "Wooden dining table next to the kitchen",
+        "es": "Mesa de comedor de madera junto a la cocina"
+      }
+    },
+    {
+      "id": "sala-televisao",
+      "ficheiro": "movel tv.jpg",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 60%",
+      "alt": {
+        "pt": "Móvel da televisão na sala, com quadros numa prateleira",
+        "en": "TV unit in the living room, with pictures on a shelf",
+        "es": "Mueble de la televisión en el salón, con cuadros en una repisa"
+      }
+    },
+    {
+      "id": "entrada",
+      "ficheiro": "prateiras de entrada.jpg",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Entrada com porta azul e prateleiras de madeira num nicho",
+        "en": "Entrance with a blue door and wooden shelves in an alcove",
+        "es": "Entrada con puerta azul y estantes de madera en un nicho"
+      }
+    },
+    {
+      "id": "quarto-1-vista",
+      "ficheiro": "quarto 1.3.jpg",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Vista de um dos quartos em mezanine, sobre o resguardo de vidro",
+        "en": "View from one of the mezzanine bedrooms over the glass balustrade",
+        "es": "Vista desde uno de los dormitorios en altillo sobre la barandilla de cristal"
+      }
+    },
+    {
+      "id": "quarto-2-detalhe",
+      "ficheiro": "quarto 2.jpg",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Mesa de cabeceira com candeeiro aceso e cestos decorativos na parede",
+        "en": "Bedside table with a lit lamp and decorative baskets on the wall",
+        "es": "Mesita de noche con lámpara encendida y cestas decorativas en la pared"
+      }
+    },
+    {
+      "id": "casa-de-banho-tecto",
+      "ficheiro": "81264cda-9468-4156-b3a9-88dd3e2beef6.avif",
+      "lugares": [
+        "galeria-completa"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Casa de banho com tecto inclinado e armário de vidro",
+        "en": "Bathroom with a sloping ceiling and a glass-fronted cabinet",
+        "es": "Baño con techo inclinado y armario de cristal"
+      }
+    },
+    {
+      "id": "agua",
+      "ficheiro": "IMG_20250531_201511.jpg",
+      "lugares": [
+        "agua"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Areal e água calma da praia fluvial ao fim do dia",
+        "en": "Sand and calm water at the river beach at the end of the day",
+        "es": "Arena y agua tranquila de la playa fluvial al final del día"
+      }
+    },
+    {
+      "id": "mina",
+      "ficheiro": "torres.jpg",
+      "lugares": [
+        "mina"
+      ],
+      "foco": "50% 45%",
+      "alt": {
+        "pt": "Ruínas mineiras refletidas na água, sob céu limpo",
+        "en": "Mining ruins reflected in the water under a clear sky",
+        "es": "Ruinas mineras reflejadas en el agua bajo un cielo despejado"
+      }
+    },
+    {
+      "id": "natureza",
+      "ficheiro": "natureza.jpg",
+      "lugares": [
+        "natureza"
+      ],
+      "foco": "50% 50%",
+      "alt": {
+        "pt": "Arco de pedra em ruínas, de noite, com árvores ao fundo",
+        "en": "Ruined stone arch at night, with trees beyond",
+        "es": "Arco de piedra en ruinas, de noche, con árboles al fondo"
+      }
+    }
+  ]
+}

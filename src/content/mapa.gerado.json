@@ -1,0 +1,22 @@
+{
+  "ficheiro": "/mapa/mapa.e244884a92.svg",
+  "largura": 1200,
+  "altura": 800,
+  "rotulos": [
+    {
+      "id": "aldeia",
+      "x": 58,
+      "y": 44.1
+    },
+    {
+      "id": "tapadaGrande",
+      "x": 36.2,
+      "y": 26.1
+    },
+    {
+      "id": "achadaGamo",
+      "x": 47.8,
+      "y": 90.5
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Scripts e ficheiros que correm no servidor Linux: sempre com fins de linha LF.
+*.sh text eol=lf
+*.mjs text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+compose.yaml text eol=lf
+.env*.example text eol=lf
