@@ -12,6 +12,7 @@ import {
   tempoRestante,
 } from "@/components/painel/formato";
 import { db } from "@/db";
+import { emailsSemConfiguracao } from "@/emails/envio";
 import { diaEmLisboa } from "@/lib/datas";
 import { nomeDoMes } from "@/lib/formatar";
 import { libertarExpiradasSeHouver } from "@/motor/bd";
@@ -37,7 +38,9 @@ async function Conteudo() {
   // Prazos que já passaram: libertar antes de mostrar (sem esperar pela tarefa agendada).
   await libertarExpiradasSeHouver(db(), agora);
   const [r, air, siba] = await Promise.all([resumoHoje(db(), hoje, agora), resumoAirbnb(db(), agora, 5), pendentesSiba(db(), agora)]);
+  const semEmails = emailsSemConfiguracao();
   const porResolver =
+    (semEmails ? 1 : 0) +
     air.conflitos.length +
     (air.atrasado ? 1 : 0) +
     r.pedidos.length +
@@ -60,6 +63,16 @@ async function Conteudo() {
             Por resolver ({porResolver})
           </h2>
           {porResolver === 0 && <p className={`${CARTAO} text-texto-secundario`}>Nada por resolver.</p>}
+
+          {semEmails && (
+            <article role="alert" className={`${CARTAO} flex flex-col gap-2 border-2 border-poente-escuro bg-poente/10`} data-aviso-emails>
+              <strong>Os emails não estão a sair</strong>
+              <p>
+                Falta a chave do Resend (RESEND_API_KEY) ou o remetente (EMAIL_REMETENTE) no .env do servidor. Os emails ficam guardados
+                e saem quando a chave for posta e a app reiniciada (scripts/servidor/publicar.sh).
+              </p>
+            </article>
+          )}
 
           {air.conflitos.map((c) => (
             <article key={c.id} role="alert" className={`${CARTAO} flex flex-col gap-2.5 border-2 border-poente-escuro bg-poente/10`} data-conflito={c.id}>

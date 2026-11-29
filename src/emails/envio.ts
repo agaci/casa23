@@ -64,13 +64,19 @@ export function transporteResend(chaveApi: string, remetente: string): Transport
   };
 }
 
-/** Transporte a partir do ambiente. Sem EMAIL_TRANSPORTE=resend, nenhum email sai (ficam em ficheiros). */
-export function transporteDoAmbiente(): Transporte {
+/** O Resend está escolhido mas falta a chave ou o remetente: os emails esperam na fila. */
+export function emailsSemConfiguracao(): boolean {
+  return process.env.EMAIL_TRANSPORTE === "resend" && (!process.env.RESEND_API_KEY || !process.env.EMAIL_REMETENTE);
+}
+
+/**
+ * Transporte a partir do ambiente. Sem EMAIL_TRANSPORTE=resend, nenhum email sai (ficam em ficheiros).
+ * Com resend mas sem chave ou remetente: null (os emails ficam pendentes até haver configuração).
+ */
+export function transporteDoAmbiente(): Transporte | null {
   if (process.env.EMAIL_TRANSPORTE === "resend") {
-    const chave = process.env.RESEND_API_KEY;
-    const remetente = process.env.EMAIL_REMETENTE;
-    if (!chave || !remetente) throw new Error("EMAIL_TRANSPORTE=resend exige RESEND_API_KEY e EMAIL_REMETENTE");
-    return transporteResend(chave, remetente);
+    if (emailsSemConfiguracao()) return null;
+    return transporteResend(process.env.RESEND_API_KEY!, process.env.EMAIL_REMETENTE!);
   }
   return transporteFicheiro(process.env.EMAIL_DIR || ".data/emails");
 }
@@ -80,8 +86,10 @@ const MAX_TENTATIVAS = 5;
 /** Envia os emails pendentes. Devolve quantos foram enviados. Nunca lança: falhas ficam registadas. */
 export async function enviarPendentes(
   bd: Bd,
-  { transporte = transporteDoAmbiente(), siteUrl = process.env.SITE_URL ?? "" }: { transporte?: Transporte; siteUrl?: string } = {},
+  { transporte = transporteDoAmbiente(), siteUrl = process.env.SITE_URL ?? "" }: { transporte?: Transporte | null; siteUrl?: string } = {},
 ): Promise<number> {
+  // Sem configuração do Resend: não tentar (as tentativas não se gastam); o painel avisa.
+  if (!transporte) return 0;
   let enviados = 0;
   // Cada email pendente é tentado uma vez por ronda. Reservado com SKIP LOCKED: dois processos
   // a enviar ao mesmo tempo nunca apanham o mesmo email.

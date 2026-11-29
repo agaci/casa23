@@ -27,9 +27,10 @@ describe("parseEnv", () => {
     expect(() => parseEnv({ ...valido, SITE_URL: "https://exemplo.pt/" })).toThrow(/SITE_URL/);
   });
 
-  it("emails: por omissão nenhum sai (ficheiro); resend exige chave e remetente", () => {
+  it("emails: por omissão nenhum sai (ficheiro); resend sem chave não impede o arranque", () => {
     expect(parseEnv(valido).EMAIL_TRANSPORTE).toBe("ficheiro");
-    expect(() => parseEnv({ ...valido, EMAIL_TRANSPORTE: "resend" })).toThrow(/EMAIL_TRANSPORTE/);
+    // A app arranca; os emails esperam na fila e o painel avisa (ver tests/integracao/emails.test.ts).
+    expect(parseEnv({ ...valido, EMAIL_TRANSPORTE: "resend" }).EMAIL_TRANSPORTE).toBe("resend");
     expect(parseEnv({ ...valido, EMAIL_TRANSPORTE: "resend", RESEND_API_KEY: "re_x", EMAIL_REMETENTE: "a@b.pt" }).EMAIL_TRANSPORTE).toBe("resend");
   });
 

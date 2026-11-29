@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { definicoes, emails, reservas } from "@/db/schema";
-import { enviarPendentes, type Mensagem, type Transporte } from "@/emails/envio";
+import { emailsSemConfiguracao, enviarPendentes, type Mensagem, type Transporte } from "@/emails/envio";
 import { enfileirarEmails } from "@/emails/fila";
 import { reservaPorToken } from "@/motor/consulta";
 import { criarReserva, registarPagamento, transitarReserva, type PedidoReserva } from "@/motor/reservas";
@@ -138,6 +138,28 @@ describe("emails das reservas", () => {
     const linhas = await bd.select().from(emails);
     expect(linhas.every((e) => e.estado === "falhado" && e.tentativas === 5)).toBe(true);
     expect(linhas[0]!.erro).toBe("serviço indisponível");
+  });
+
+  it("Resend escolhido mas sem chave: os emails esperam na fila sem gastar tentativas", async () => {
+    await criar();
+    const antes = { transporte: process.env.EMAIL_TRANSPORTE, chave: process.env.RESEND_API_KEY };
+    process.env.EMAIL_TRANSPORTE = "resend";
+    delete process.env.RESEND_API_KEY;
+    try {
+      expect(emailsSemConfiguracao()).toBe(true);
+      expect(await enviarPendentes(bd, { siteUrl: SITE })).toBe(0);
+      const linhas = await bd.select().from(emails);
+      expect(linhas.length).toBeGreaterThan(0);
+      expect(linhas.every((e) => e.estado === "pendente" && e.tentativas === 0)).toBe(true);
+    } finally {
+      if (antes.transporte === undefined) delete process.env.EMAIL_TRANSPORTE;
+      else process.env.EMAIL_TRANSPORTE = antes.transporte;
+      if (antes.chave === undefined) delete process.env.RESEND_API_KEY;
+      else process.env.RESEND_API_KEY = antes.chave;
+    }
+    // Com a chave posta, saem.
+    const t = memoria();
+    expect(await enviarPendentes(bd, { transporte: t, siteUrl: SITE })).toBeGreaterThan(0);
   });
 
   it("dados do hóspede são escapados no HTML", async () => {

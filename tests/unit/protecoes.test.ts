@@ -21,15 +21,19 @@ describe("transporte de email", () => {
   it("por omissão nenhum email sai: ficam em ficheiros", () => {
     const antes = process.env.EMAIL_TRANSPORTE;
     delete process.env.EMAIL_TRANSPORTE;
-    expect(transporteDoAmbiente().nome).toBe("ficheiro");
-    process.env.EMAIL_TRANSPORTE = antes;
+    expect(transporteDoAmbiente()?.nome).toBe("ficheiro");
+    if (antes === undefined) delete process.env.EMAIL_TRANSPORTE;
+    else process.env.EMAIL_TRANSPORTE = antes;
   });
 
-  it("resend sem chave nem remetente recusa arrancar", () => {
+  it("resend sem chave nem remetente: sem transporte (os emails esperam), sem impedir o arranque", () => {
     const antes = { ...process.env };
     process.env.EMAIL_TRANSPORTE = "resend";
     delete process.env.RESEND_API_KEY;
-    expect(() => transporteDoAmbiente()).toThrow(/RESEND_API_KEY/);
+    expect(transporteDoAmbiente()).toBeNull();
+    process.env.RESEND_API_KEY = "re_teste";
+    process.env.EMAIL_REMETENTE = "Casa 23 <reservas@exemplo.pt>";
+    expect(transporteDoAmbiente()?.nome).toBe("resend");
     process.env = antes;
   });
 });

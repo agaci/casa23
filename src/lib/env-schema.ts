@@ -14,12 +14,11 @@ export const envSchema = z.object({
   /** ficheiro (por omissão): nenhum email sai; resend: envio real. */
   EMAIL_TRANSPORTE: z.enum(["ficheiro", "resend"]).default("ficheiro"),
   EMAIL_DIR: z.string().default(".data/emails"),
+  // Com EMAIL_TRANSPORTE=resend e sem chave ou remetente, a app arranca na mesma: os emails ficam na fila
+  // (sem gastar tentativas) e o painel avisa (Hoje), até a chave ser posta no .env.
   RESEND_API_KEY: z.string().optional(),
   EMAIL_REMETENTE: z.string().optional(),
-}).refine(
-  (e) => e.EMAIL_TRANSPORTE !== "resend" || (!!e.RESEND_API_KEY && !!e.EMAIL_REMETENTE),
-  { message: "EMAIL_TRANSPORTE=resend exige RESEND_API_KEY e EMAIL_REMETENTE", path: ["EMAIL_TRANSPORTE"] },
-);
+});
 
 export type Env = z.infer<typeof envSchema>;
 

@@ -28,7 +28,10 @@ export async function databaseIsUp(): Promise<boolean> {
   try {
     await db().execute(sql`select 1`);
     return true;
-  } catch {
+  } catch (e) {
+    // Motivo no registo (configuração inválida, palavra-passe errada, sem ligação…). As mensagens só
+    // trazem nomes de variáveis e o erro do PostgreSQL, nunca valores nem o endereço com a palavra-passe.
+    console.error("[casa23] Base de dados indisponível:", e instanceof Error ? e.message.slice(0, 300) : "erro");
     return false;
   }
 }
