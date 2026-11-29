@@ -57,9 +57,9 @@
   "LaFora": {
     "titulo": "Outside",
     "aguaTitulo": "Water",
-    "aguaTexto": "The Tapada Grande river beach was born from a reservoir built for the mine. Today it is a place for swimming and long late afternoons.",
+    "aguaTexto": "The Tapada Grande river beach, a Blue Flag beach, was born from a reservoir built for the mine. Today it is a place for swimming and long late afternoons.",
     "minaTitulo": "Mine",
-    "minaTexto": "The village still bears the marks of one of the great mining stories of the Alentejo.",
+    "minaTexto": "The village still bears the marks of one of the great mining stories of the Alentejo, in the Iberian Pyrite Belt, mined since Antiquity.",
     "naturezaTitulo": "Nature",
     "naturezaTexto": "Trails, silence and time to take things slowly.",
     "mais": "More about the area"
@@ -78,7 +78,7 @@
   },
   "OndeFica": {
     "titulo": "Where it is",
-    "texto": "Mina de São Domingos, in the municipality of Mértola. The exact address is sent after confirmation.",
+    "texto": "Mina de São Domingos, parish of Corte do Pinto, municipality of Mértola. The exact address is sent after confirmation.",
     "verMapa": "See the village on the map",
     "novoSeparador": "(opens OpenStreetMap in a new tab)",
     "mapaAlt": "Illustrated map of Mina de São Domingos, with the Tapada Grande reservoir to the north-west and the mining area to the south, as far as Achada do Gamo.",
@@ -95,7 +95,7 @@
     "estacionamentoPergunta": "Is there parking?",
     "estacionamentoResposta": "{estacionamento, select, sim {Yes, free parking.} other {The house has no parking of its own.}}{carregamento, select, sim { There is a dedicated outdoor socket for charging electric cars.} other {}}",
     "wifiPergunta": "Does the house have Wi-Fi and air conditioning?",
-    "wifiResposta": "{wifi, select, sim {{ar, select, sim {Yes: fibre Wi-Fi and air conditioning.} other {Fibre Wi-Fi, yes. Air conditioning, no.}}} other {{ar, select, sim {Air conditioning, yes. Wi-Fi, no.} other {No.}}}}",
+    "wifiResposta": "{wifi, select, sim {{ar, select, sim {Yes: fibre Wi-Fi and air conditioning in every room.} other {Fibre Wi-Fi, yes. Air conditioning, no.}}} other {{ar, select, sim {Air conditioning in every room, yes. Wi-Fi, no.} other {No.}}}}",
     "animaisPergunta": "Are pets allowed?",
     "animaisResposta": "{v, select, sim {Yes, pets are allowed.} other {No. Pets are not allowed.}}"
   },
@@ -128,9 +128,9 @@
     "salaTitulo": "Living room",
     "salaTexto": "Light-coloured sofas, recessed ceiling lights and the wood-toned floor.",
     "cozinhaTitulo": "Kitchen and dining",
-    "cozinhaTexto": "A modern white kitchen, open to the dining table.",
+    "cozinhaTexto": "A modern white kitchen, fully equipped, open-plan with the living room and dining table. There is also a bathroom on the ground floor.",
     "mezanineTitulo": "Mezzanine",
-    "mezanineTexto": "Glass-walled, above the kitchen and dining area.",
+    "mezanineTexto": "Glass-walled, above the kitchen and dining area, with the two bedrooms and the second bathroom.",
     "quartosTitulo": "Bedrooms",
     "quartosTexto": "Two mezzanine bedrooms, each with a double bed (140 × 200 cm).",
     "casaDeBanhoTitulo": "Bathrooms",
@@ -139,12 +139,14 @@
     "comodidadeCozinha": "Equipped kitchen",
     "comodidadeMaquinas": "Washing machine and dishwasher",
     "comodidadeCafe": "Coffee machine",
+    "comodidadeBoasVindas": "Welcome coffee, tea and olive oil; complimentary toiletries",
     "comodidadeWifi": "Fibre Wi-Fi",
-    "comodidadeAr": "Air conditioning",
+    "comodidadeAr": "Air conditioning in every room",
     "comodidadeTv": "Cable TV",
     "comodidadeEstacionamento": "Free parking",
     "comodidadeCarregamento": "Electric car charging: dedicated outdoor socket",
     "comodidadeRoupa": "Bed linen and towels included",
+    "comodidadeEntrada": "Self check-in, keyless",
     "regrasTitulo": "House rules",
     "regraHorarios": "Check-in from {entrada}, check-out by {saida}.",
     "regraLotacao": "{n, plural, one {Maximum # guest.} other {Maximum # guests.}}",
@@ -162,7 +164,9 @@
     "intro": "The house is in the village of Mina de São Domingos, in the municipality of Mértola. All around: water, the history of the mine and the Alentejo countryside.",
     "distancia": "From the house:",
     "arredoresTitulo": "Nearby",
-    "mertola": "Mértola, the municipal town."
+    "mertola": "Mértola, the municipal town.",
+    "aldeia": "In the village, on foot: grocery shop, pharmacy, takeaway and restaurants.",
+    "trilhos": "Walking and running trails around the village."
   },
   "Termos": {
     "metaTitulo": "Terms and conditions",
@@ -402,5 +406,12 @@
     "erroDeclaracao": "Please confirm the declaration to send.",
     "erroLimite": "Too many attempts. Please try again in an hour.",
     "erroGeral": "We could not save this. Please try again or contact us."
+  },
+  "Selo": {
+    "rotulo": "Airbnb rating:",
+    "avaliacoes": "{n, plural, one {# review} other {# reviews}} on Airbnb",
+    "favorito": "Guest favourite",
+    "top5": "Top 5% of homes",
+    "superhost": "Superhost"
   }
 }

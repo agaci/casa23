@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { LINGUA, type Locale } from "@/i18n/routing";
 import { filtroFotos } from "@/content/opcoes-casa";
@@ -49,6 +49,36 @@ export async function EstiloFotos() {
   const dados = await dadosPublicos();
   if (!dados) return null;
   return <style>{`:root{--foto-filtro:${filtroFotos(dados.fotosTom)}}`}</style>;
+}
+
+/**
+ * Selo da classificação no Airbnb (Definições › Avaliações): "★ 5,0 · 23 avaliações no Airbnb · Favorito dos hóspedes…".
+ * Sem nota ou sem número de avaliações, não aparece. Sem ligação para o Airbnb (as reservas fazem-se aqui).
+ */
+export async function SeloAirbnb({ className }: { className?: string }) {
+  const s = (await dadosPublicos())?.selo;
+  if (!s) return null;
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations({ locale, namespace: "Selo" });
+  const nota = new Intl.NumberFormat(LINGUA[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(s.nota);
+  const distincoes = [s.favorito && t("favorito"), s.top5 && t("top5"), s.superhost && t("superhost")].filter(
+    (x): x is string => typeof x === "string",
+  );
+  return (
+    <p className={className} data-selo>
+      <span aria-hidden="true">★ </span>
+      <span className="sr-only">{t("rotulo")} </span>
+      <strong>{nota}</strong>
+      {" · "}
+      {t("avaliacoes", { n: s.avaliacoes })}
+      {distincoes.map((d) => (
+        <span key={d}>
+          {" · "}
+          {d}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 /** Valor em falta nos textos: "[...]" é mostrado como marcador pelo componente Texto. */
@@ -125,10 +155,13 @@ export async function Avaliacoes({ titulo, origens }: { titulo: string; origens:
   const locale = (await getLocale()) as Locale;
   return (
     <section aria-labelledby="titulo-avaliacoes" className="flex flex-col gap-8 px-5 pb-16 md:px-[5%] md:pb-26" data-avaliacoes>
-      <h2 id="titulo-avaliacoes" className="text-[30px] leading-[1.15] md:text-4xl">
-        {titulo}
-      </h2>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <div className="flex flex-col gap-2">
+        <h2 id="titulo-avaliacoes" className="text-[30px] leading-[1.15] md:text-4xl">
+          {titulo}
+        </h2>
+        <SeloAirbnb className="text-texto-secundario" />
+      </div>
+      <ul className="grid gap-4 md:grid-cols-2">
         {lista.map((a) => (
           <li key={a.id} className="flex flex-col gap-3 rounded-xl bg-white p-5">
             <blockquote lang={LINGUA[a.idioma]} className="text-lg">

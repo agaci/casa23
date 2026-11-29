@@ -106,6 +106,17 @@ test("galeria abre em ecrã inteiro, navega e fecha com Esc", async ({ page }) =
   await expect(abrir).toBeFocused();
 });
 
+test("selo da classificação no Airbnb no topo, nos três idiomas", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#titulo-topo").locator("xpath=..").locator("[data-selo]")).toContainText("5,0 · 23 avaliações no Airbnb · Favorito dos hóspedes");
+  await page.goto("/en");
+  await expect(page.locator("[data-selo]").first()).toContainText("5.0 · 23 reviews on Airbnb · Guest favourite");
+  await page.goto("/es");
+  await expect(page.locator("[data-selo]").first()).toContainText("5,0 · 23 reseñas en Airbnb · Favorito de los huéspedes");
+  // Sem ligação para o Airbnb.
+  await expect(page.locator("[data-selo] a")).toHaveCount(0);
+});
+
 test("política de conteúdo (CSP) presente e sem bloqueios nas páginas principais", async ({ page }) => {
   const bloqueios: string[] = [];
   page.on("console", (m) => {

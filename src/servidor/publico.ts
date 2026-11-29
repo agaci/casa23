@@ -46,6 +46,8 @@ export type DadosPublicos = {
   regras: RegrasCasa;
   regrasOutras: TextoIdiomas | null;
   fotosTom: TomFotos;
+  /** Classificação no Airbnb (selo); null sem nota ou sem número de avaliações. */
+  selo: { nota: number; avaliacoes: number; favorito: boolean; top5: boolean; superhost: boolean } | null;
   /** Anos de conservação (política de privacidade). */
   conservacao: { contactosAnos: number; facturacaoAnos: number };
   avaliacoes: { id: number; autor: string; texto: string; origem: string; dia: Dia; idioma: "pt" | "en" | "es" }[];
@@ -99,6 +101,16 @@ export const dadosPublicos = cache(async (): Promise<DadosPublicos | null> => {
       regras: defs.regras,
       regrasOutras: defs.regrasOutras,
       fotosTom: defs.fotosTom,
+      selo:
+        defs.airbnbNota !== null && defs.airbnbAvaliacoes !== null
+          ? {
+              nota: defs.airbnbNota / 10,
+              avaliacoes: defs.airbnbAvaliacoes,
+              favorito: defs.airbnbFavorito,
+              top5: defs.airbnbTop5,
+              superhost: defs.airbnbSuperhost,
+            }
+          : null,
       conservacao: { contactosAnos: defs.conservarContactosAnos, facturacaoAnos: defs.conservarFacturacaoAnos },
       avaliacoes: await bd
         .select({

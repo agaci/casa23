@@ -140,6 +140,12 @@ export const definicoes = pgTable(
     /** Regras da casa (animais, fumar, festas) e outras escritas à mão. */
     regras: jsonb("regras").$type<RegrasCasa>().notNull().default(REGRAS_INICIAIS),
     regrasOutras: jsonb("regras_outras").$type<TextoIdiomas>(),
+    /** Classificação no Airbnb mostrada no site (selo): nota em décimas (50 = 5,0), n.º de avaliações e distinções. */
+    airbnbNota: smallint("airbnb_nota"),
+    airbnbAvaliacoes: smallint("airbnb_avaliacoes"),
+    airbnbFavorito: boolean("airbnb_favorito").notNull().default(false),
+    airbnbTop5: boolean("airbnb_top5").notNull().default(false),
+    airbnbSuperhost: boolean("airbnb_superhost").notNull().default(false),
     /** Tom de todas as fotografias do site (filtro CSS), editável no painel. */
     fotosTom: jsonb("fotos_tom").$type<TomFotos>().notNull().default(TOM_FOTOS_INICIAL),
     /** Conservação (p): contactos dos hóspedes apagados N anos depois da saída; dados de facturação N anos. */

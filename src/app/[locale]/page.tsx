@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Calendario, CalendarioEsqueleto } from "@/components/site/calendario";
 import { Fotografia } from "@/components/site/fotografia";
 import { Galeria } from "@/components/site/galeria";
-import { Avaliacoes, ComCondicoes, ComDados, Contactos, PrecoDesde } from "@/components/site/dinamico";
+import { Avaliacoes, ComCondicoes, ComDados, Contactos, PrecoDesde, SeloAirbnb } from "@/components/site/dinamico";
 import { MapaZona } from "@/components/site/mapa";
 import { simNao } from "@/components/site/opcoes";
 import { PesquisaTopo } from "@/components/site/pesquisa-topo";
@@ -107,6 +107,9 @@ export default async function PaginaInicial({ params }: PageProps<"/[locale]">) 
               {t("tituloLinha2")}
             </h1>
             <p className="text-[15px] md:text-lg">{t("subtitulo")}</p>
+            <Suspense>
+              <SeloAirbnb className="text-sm md:text-base" />
+            </Suspense>
           </div>
         </div>
         <div className="relative px-5 pt-4 pb-5 md:p-0">

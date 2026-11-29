@@ -29,6 +29,12 @@ export default async function preparar() {
       mbway: "910000000",
       morada: "Rua de Teste, 23",
       moradaMapaUrl: "https://mapa.exemplo/23",
+      // Os mesmos valores que a migração 0008 põe na base do servidor.
+      airbnbNota: 50,
+      airbnbAvaliacoes: 23,
+      airbnbFavorito: true,
+      airbnbTop5: true,
+      airbnbSuperhost: true,
     });
     await rm(DIR_EMAILS_E2E, { recursive: true, force: true });
     await bd.execute(sql`truncate utilizadores, avaliacoes restart identity cascade`);

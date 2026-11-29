@@ -22,6 +22,7 @@ import {
   guardarDadosCasa,
   guardarOpcoesCasa,
   guardarReservas,
+  guardarSeloAirbnb,
   guardarSiba,
   guardarTomFotos,
   sincronizarAgora,
@@ -34,11 +35,13 @@ export const metadata = { title: "Definições · Casa 23" };
 const ORIGENS = { airbnb: "Airbnb", google: "Google", directa: "Reserva directa", outra: "Outra" } as const;
 
 const NOMES_COMODIDADES: Record<Comodidade, string> = {
+  entrada: "Entrada autónoma, sem chaves",
   cozinha: "Cozinha equipada",
   maquinas: "Máquinas de lavar roupa e loiça",
   cafe: "Máquina de café",
+  boasVindas: "Café, chá e azeite de boas-vindas; produtos de cortesia",
   wifi: "Wi-Fi por fibra",
-  ar: "Ar condicionado",
+  ar: "Ar condicionado em todas as divisões",
   tv: "Televisão por cabo",
   estacionamento: "Estacionamento gratuito",
   carregamento: "Carregamento de carros eléctricos (tomada no exterior)",
@@ -407,6 +410,44 @@ async function Conteudo() {
             Avaliações
           </h2>
           <p className="text-sm text-texto-secundario">Só avaliações reais, com a origem. A secção do site só aparece com pelo menos uma visível.</p>
+          <details className="rounded-md border border-dashed border-contorno p-3" data-definicoes-selo>
+            <summary className="flex min-h-toque cursor-pointer items-center font-bold">Classificação no Airbnb (selo no site)</summary>
+            <FormularioAccao accao={guardarSeloAirbnb} botao="Guardar classificação" className="pt-3">
+              <p className="text-sm text-texto-secundario">
+                Aparece no topo da página principal e nas Avaliações, sem ligação para o Airbnb. Actualizar quando os números mudarem;
+                apagar a nota para esconder o selo.
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <Campo rotulo="Nota (de 1 a 5)">
+                  <input
+                    name="nota"
+                    type="number"
+                    step="0.1"
+                    min={1}
+                    max={5}
+                    inputMode="decimal"
+                    defaultValue={d.airbnbNota === null ? "" : (d.airbnbNota / 10).toFixed(1)}
+                    className={CAMPO}
+                  />
+                </Campo>
+                <Campo rotulo="N.º de avaliações">
+                  <input name="avaliacoes" type="number" min={0} defaultValue={d.airbnbAvaliacoes ?? ""} className={CAMPO} />
+                </Campo>
+              </div>
+              {(
+                [
+                  ["favorito", "Favorito dos hóspedes", d.airbnbFavorito],
+                  ["top5", "Entre os 5% melhores", d.airbnbTop5],
+                  ["superhost", "Anfitriã Superhost", d.airbnbSuperhost],
+                ] as const
+              ).map(([nome, rotulo, ligado]) => (
+                <label key={nome} className="flex min-h-toque items-center gap-3">
+                  <input type="checkbox" name={nome} defaultChecked={ligado} className="size-5 accent-eucalipto" />
+                  {rotulo}
+                </label>
+              ))}
+            </FormularioAccao>
+          </details>
           <ul className="flex flex-col gap-2">
             {lista.length === 0 && <li className="text-texto-secundario">Nenhuma.</li>}
             {lista.map((a) => (

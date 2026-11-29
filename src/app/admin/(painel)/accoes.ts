@@ -372,6 +372,32 @@ export async function guardarOpcoesCasa(_: Resultado, form: FormData): Promise<R
   return { ok: true, mensagem: "Guardado. O site já mostra as alterações." };
 }
 
+/** Classificação no Airbnb mostrada no site (selo). Nota vazia: o selo desaparece. */
+export async function guardarSeloAirbnb(_: Resultado, form: FormData): Promise<Resultado> {
+  await exigirProprietario();
+  const textoNota = String(form.get("nota") ?? "").trim().replace(",", ".");
+  const textoN = String(form.get("avaliacoes") ?? "").trim();
+  const nota = textoNota ? Math.round(Number(textoNota) * 10) : null;
+  const avaliacoes = textoN ? Number(textoN) : null;
+  if (nota !== null && (!Number.isInteger(nota) || nota < 10 || nota > 50)) return { ok: false, mensagem: "A nota vai de 1,0 a 5,0." };
+  if (avaliacoes !== null && (!Number.isInteger(avaliacoes) || avaliacoes < 0 || avaliacoes > 30000)) {
+    return { ok: false, mensagem: "Número de avaliações inválido." };
+  }
+  await db()
+    .update(definicoes)
+    .set({
+      airbnbNota: nota,
+      airbnbAvaliacoes: avaliacoes,
+      airbnbFavorito: form.get("favorito") === "on",
+      airbnbTop5: form.get("top5") === "on",
+      airbnbSuperhost: form.get("superhost") === "on",
+      actualizadoEm: new Date(),
+    })
+    .where(eq(definicoes.id, 1));
+  refresh();
+  return { ok: true, mensagem: nota === null ? "Selo escondido." : "Classificação guardada. O site já mostra o selo." };
+}
+
 /** Tom comum das fotografias do site. */
 export async function guardarTomFotos(_: Resultado, form: FormData): Promise<Resultado> {
   await exigirProprietario();

@@ -8,9 +8,11 @@ import type { DadosPublicos } from "@/servidor/publico";
 type TCasa = Awaited<ReturnType<typeof getTranslations<"PaginaCasa">>>;
 
 const CHAVE_COMODIDADE = {
+  entrada: "comodidadeEntrada",
   cozinha: "comodidadeCozinha",
   maquinas: "comodidadeMaquinas",
   cafe: "comodidadeCafe",
+  boasVindas: "comodidadeBoasVindas",
   wifi: "comodidadeWifi",
   ar: "comodidadeAr",
   tv: "comodidadeTv",

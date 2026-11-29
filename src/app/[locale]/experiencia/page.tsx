@@ -91,6 +91,8 @@ export default async function PaginaExperiencia({ params }: PageProps<"/[locale]
               {t("distancia")} {valor("mertola")}
             </span>
           </li>
+          <li className="border-b border-areia py-4 font-semibold">{t("aldeia")}</li>
+          <li className="border-b border-areia py-4 font-semibold">{t("trilhos")}</li>
         </ul>
         <Link href={RESERVAR} className={PILULA_RESERVAR}>
           {tn("reservar")}

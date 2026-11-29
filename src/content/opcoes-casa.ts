@@ -38,9 +38,11 @@ export function filtroFotos(t: TomFotos): string {
 
 /** Pela ordem em que aparecem no site. Texto: PaginaCasa.comodidade{Chave com maiúscula}. */
 export const COMODIDADES = [
+  "entrada",
   "cozinha",
   "maquinas",
   "cafe",
+  "boasVindas",
   "wifi",
   "ar",
   "tv",
@@ -50,7 +52,7 @@ export const COMODIDADES = [
 ] as const;
 export type Comodidade = (typeof COMODIDADES)[number];
 
-/** Confirmadas pelo proprietário a 2026-11-28. */
+/** Confirmadas pelo proprietário a 2026-11-28 (entrada autónoma e boas-vindas a 2026-11-29). */
 export const COMODIDADES_INICIAIS: Comodidade[] = [...COMODIDADES];
 
 // --- Regras da casa ------------------------------------------------------------------------

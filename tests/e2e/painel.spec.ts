@@ -232,6 +232,26 @@ test("titular, comodidades e regras do painel aparecem no site", async ({ page }
   });
 });
 
+test("selo do Airbnb: esconder e mostrar a partir do painel", async ({ page }) => {
+  await page.goto("/admin/definicoes");
+  const selo = page.locator("[data-definicoes-selo]");
+  await selo.locator("summary").click();
+  await selo.getByLabel("Nota (de 1 a 5)").fill("");
+  await selo.getByRole("button", { name: "Guardar classificação" }).click();
+  await expect(selo.getByRole("status")).toContainText("Selo escondido.");
+  await page.goto("/");
+  await expect(page.locator("[data-selo]")).toHaveCount(0);
+
+  await page.goto("/admin/definicoes");
+  await selo.locator("summary").click();
+  await selo.getByLabel("Nota (de 1 a 5)").fill("4.9");
+  await selo.getByRole("button", { name: "Guardar classificação" }).click();
+  await expect(selo.getByRole("status")).toContainText("Classificação guardada.");
+  await page.goto("/");
+  await expect(page.locator("[data-selo]").first()).toContainText("4,9");
+  await bd.update(schema.definicoes).set({ airbnbNota: 50 });
+});
+
 test("tom das fotografias: pré-visualizar, guardar e repor", async ({ page }) => {
   const filtro = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--foto-filtro"));
   await page.goto("/admin/definicoes");
