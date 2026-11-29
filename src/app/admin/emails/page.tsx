@@ -24,13 +24,14 @@ export default function EmailsDesenvolvimento() {
 async function Lista() {
   await connection();
   const dir = process.env.EMAIL_DIR || ".data/emails";
-  const ficheiros = await readdir(dir).catch(() => [] as string[]);
+  // turbopackIgnore: página só de desenvolvimento; sem isto a compilação copiava o projecto inteiro para a imagem.
+  const ficheiros = await readdir(/*turbopackIgnore: true*/ dir).catch(() => [] as string[]);
   const jsons = ficheiros.filter((f) => f.endsWith(".json")).sort().reverse().slice(0, 50);
   if (!jsons.length) return <p>Ainda não há emails.</p>;
   const emails = await Promise.all(
     jsons.map(async (f) => {
-      const meta = JSON.parse(await readFile(path.join(dir, f), "utf8")) as { para: string; assunto: string; tipo: string };
-      const html = await readFile(path.join(dir, f.replace(/\.json$/, ".html")), "utf8").catch(() => "");
+      const meta = JSON.parse(await readFile(path.join(/*turbopackIgnore: true*/ dir, f), "utf8")) as { para: string; assunto: string; tipo: string };
+      const html = await readFile(path.join(/*turbopackIgnore: true*/ dir, f.replace(/\.json$/, ".html")), "utf8").catch(() => "");
       return { f, meta, html };
     }),
   );
