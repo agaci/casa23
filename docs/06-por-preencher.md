@@ -95,6 +95,12 @@ Os valores em falta estão em `src/content/casa.ts` (`null`) e nos textos com "[
 - [x] Conservação (p): contactos e mensagens apagados 2 anos depois da saída; nome e país 10 anos depois (facturação); tarefa automática
 - [x] Lei aplicável: portuguesa. O contabilista e a Cloudflare constam na política de privacidade
 
+- [x] Selo do Airbnb (2026-11-29): 5,0 · 23 avaliações · Favorito dos hóspedes · entre os 5% melhores · Anfitriã Superhost; sem ligação para o Airbnb. Actualizar os números no painel (Definições › Avaliações)
+- [x] Do anúncio e das avaliações (confirmado a 2026-11-29): piso térreo e mezanine, Bandeira Azul (2026), Faixa Piritosa Ibérica, Corte do Pinto, entrada autónoma sem chaves, ar condicionado em todas as divisões, boas-vindas e cortesia, serviços a pé e trilhos. Não usar "em frente à Tapada Pequena" (privacidade)
+- [ ] Bandeira Azul: confirmar todos os anos (o texto não diz o ano)
+- [ ] Qual das casas de banho tem duche (piso térreo ou mezanine)
+- [ ] Fotografias do anúncio que faltam no site: sala ampla com escadas e mezanine; placa "23"
+
 ## Fase 6: por preencher e confirmar
 - [ ] Inscrição no SIBA: confirmar se existe (email de noreply.SIBA@ssi.gov.pt ou siba@ssi.gov.pt) e o modo de envio; preencher em Definições › Check-in e SIBA
 - [ ] Feriado municipal de Mértola (conta nos três dias úteis)
