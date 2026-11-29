@@ -20,8 +20,32 @@ const nextConfig: NextConfig = {
       { key: "X-Frame-Options", value: "DENY" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
     ];
-    if (process.env.SITE_URL?.startsWith("https://")) {
+    const https = process.env.SITE_URL?.startsWith("https://");
+    if (https) {
       cabecalhos.push({ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" });
+    }
+    // Política de conteúdo (só na compilação de produção: o modo de desenvolvimento precisa de eval).
+    // Tudo do próprio site: scripts, estilos, imagens, fontes, ligações. Sem molduras, plugins nem <base>.
+    // 'unsafe-inline' nos scripts: o Next.js escreve scripts inline de arranque; a alternativa (nonce)
+    // obrigaria a gerar todas as páginas a cada pedido. O site não tem conteúdo de terceiros.
+    if (process.env.NODE_ENV === "production") {
+      cabecalhos.push({
+        key: "Content-Security-Policy",
+        value: [
+          "default-src 'self'",
+          "script-src 'self' 'unsafe-inline'",
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob:",
+          "font-src 'self'",
+          "connect-src 'self'",
+          "frame-src 'self'",
+          "frame-ancestors 'none'",
+          "form-action 'self'",
+          "base-uri 'self'",
+          "object-src 'none'",
+          ...(https ? ["upgrade-insecure-requests"] : []),
+        ].join("; "),
+      });
     }
     return [{ source: "/:path*", headers: cabecalhos }];
   },

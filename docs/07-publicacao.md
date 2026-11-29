@@ -35,12 +35,22 @@ ls /mnt                                        # o NAS está montado? (para BACK
 
 Se o nome do contentor do túnel for outro, `docker ps` mostra-o. Nada daqui é alterado pela Casa 23.
 
+### Encontrado em 2026-11-29
+- Ubuntu 24.04 no WSL2, 8 núcleos, 7,6 GB de memória (2,9 GB livres; já usa 1 GB de swap). Docker 29.2 (Docker Desktop) e Compose v5.0.2. git, openssl e curl instalados.
+- Rede `yourbox-network` existe (cloudflared, nginx-proxy-manager, sos-yourbox, …). Nenhum contentor `casa23-*` nem rede `casa23_*`: sem conflitos de nomes. A Casa 23 não usa portas do servidor (ocupadas: 80, 81, 443, 3000–3010, 8080, 9000).
+- Túnel `cloudflared` gerido no painel da Cloudflare (corre `tunnel run` sem ficheiro de configuração): as rotas acrescentam-se em Zero Trust › Networks › Tunnels. Há também o nginx-proxy-manager na mesma rede (portas 80/81/443).
+- `/opt` está vazio: os outros projectos vivem noutra pasta. Instalar a Casa 23 ao lado deles.
+- O NAS não está montado no WSL: só os discos do Windows (`/mnt/c`, `/mnt/e`, `/mnt/f`). Ver secção 5 para o `BACKUP_DIR`.
+- Memória: a compilação (`docker compose build`) chega a usar 1,5–2,5 GB durante alguns minutos. Publicar numa hora calma; se falhar por falta de memória, aumentar a memória do WSL no `.wslconfig` do Windows (alteração ao servidor: combinar antes).
+
 ## 1. Primeira instalação
 
+Na pasta onde estão os outros projectos (no WSL, não em `/mnt/c`: o disco do Windows é muito mais lento para o Docker):
+
 ```bash
-sudo mkdir -p /opt/casa23 && sudo chown "$USER:$USER" /opt/casa23
-git clone https://github.com/agaci/casa23.git /opt/casa23
-cd /opt/casa23
+cd <pasta dos projectos>
+git clone https://github.com/agaci/casa23.git
+cd casa23
 bash scripts/servidor/gerar-env.sh             # cria o .env com chaves novas
 nano .env                                      # SITE_URL, RESEND_API_KEY, EMAIL_REMETENTE, BACKUP_DIR
 ```
@@ -97,7 +107,7 @@ Vigilância de fora de casa: `https://casa23al.com/api/health` (ex.: UptimeRobot
 No PC: commit e push para o GitHub. No servidor:
 
 ```bash
-cd /opt/casa23 && bash scripts/servidor/publicar.sh
+cd <pasta dos projectos>/casa23 && bash scripts/servidor/publicar.sh
 ```
 
 Faz `git pull`, uma cópia da base de dados antes das migrações, compila e reinicia.
@@ -112,6 +122,18 @@ git checkout <versão> && bash scripts/servidor/publicar.sh --sem-pull
 Se a versão nova tiver mudado a base de dados (migração), repor também a cópia feita antes (secção 5) — com a app e o worker parados.
 
 ## 5. Cópias de segurança
+
+### Onde ficam (`BACKUP_DIR`)
+O NAS ainda não está visível no WSL. Opções:
+- **NAS como unidade de rede no Windows** (ex.: `Z:`): o WSL não a monta sozinho. Montar com
+  `sudo mkdir -p /mnt/nas && sudo mount -t drvfs 'Z:' /mnt/nas` e, para ficar após reinícios, uma linha no `/etc/fstab`:
+  `Z: /mnt/nas drvfs defaults,uid=1000,gid=1000 0 0`. Depois `BACKUP_DIR=/mnt/nas/casa23`.
+- **Pasta partilhada do NAS** (`\\NAS\pasta`): o mesmo com `sudo mount -t drvfs '\\\\NAS\\pasta' /mnt/nas`.
+- **Disco `E:` ou `F:`** (se um deles for o NAS ou um disco externo): `BACKUP_DIR=/mnt/e/casa23-copias`.
+
+Montar o NAS é uma alteração ao servidor: fazer só depois de combinado. A pasta tem de existir antes do `publicar.sh`.
+
+### Como funcionam
 
 - Todos os dias às `BACKUP_HORA` (04:15), em `BACKUP_DIR`: `casa23-AAAAMMDD-HHMMSS.dump.enc` (cifrado com `BACKUP_CHAVE`). Guarda `BACKUP_DIAS` (30) dias.
 - Ver as últimas: `ls -lh "$BACKUP_DIR"` · registo: `docker compose logs backup`.

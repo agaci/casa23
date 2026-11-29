@@ -106,6 +106,21 @@ test("galeria abre em ecrã inteiro, navega e fecha com Esc", async ({ page }) =
   await expect(abrir).toBeFocused();
 });
 
+test("política de conteúdo (CSP) presente e sem bloqueios nas páginas principais", async ({ page }) => {
+  const bloqueios: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy|Content-Security-Policy/i.test(m.text())) bloqueios.push(`${page.url()}: ${m.text()}`);
+  });
+  const resposta = await page.goto("/");
+  expect(resposta?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(resposta?.headers()["x-content-type-options"]).toBe("nosniff");
+  for (const url of ["/a-casa", "/experiencia", "/reservar", "/termos", "/admin/entrar"]) {
+    await page.goto(url);
+    await page.waitForLoadState("networkidle");
+  }
+  expect(bloqueios).toEqual([]);
+});
+
 test("Onde fica: mapa ilustrado servido pelo próprio site, com a nota do OpenStreetMap", async ({ page, baseURL }) => {
   const pedidosExternos: string[] = [];
   page.on("request", (r) => {

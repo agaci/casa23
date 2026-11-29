@@ -27,7 +27,7 @@ Se os documentos e as maquetas se contradisserem, mandam os documentos. Assinala
 - Começar só por leitura.
 - Não alterar nem reiniciar outros contentores, redes, o nginx ou o Cloudflare Tunnel sem aprovação explícita para essa alteração.
 - Nunca apagar volumes, bases de dados ou cópias.
-- Servidor: Windows 11 com WSL e Docker; projectos em /opt/<nome>; rede Docker partilhada `yourbox-network` (cloudflared). A Casa 23 não publica portas e só cria contentores `casa23-*` (ver `compose.yaml` e `docs/07-publicacao.md`).
+- Servidor: Windows 11, WSL2 (Ubuntu 24.04) com Docker Desktop; 7,6 GB de memória (pouca folga); rede Docker partilhada `yourbox-network` (cloudflared gerido no painel da Cloudflare, nginx-proxy-manager). A Casa 23 não publica portas e só cria contentores `casa23-*` (ver `compose.yaml` e `docs/07-publicacao.md`).
 - Repositório público (github.com/agaci/casa23): nada de segredos nem das fotografias originais (têm GPS); commit e push só quando o Helder pedir.
 
 ## Tecnologia
