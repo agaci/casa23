@@ -37,3 +37,14 @@ describe("transporte de email", () => {
     process.env = antes;
   });
 });
+
+describe("palavra-passe do painel", () => {
+  it("pelo menos 12 caracteres e 6 diferentes", async () => {
+    const { problemaPalavraPasse } = await import("@/auth/palavra-passe");
+    expect(problemaPalavraPasse("curta")).toMatch(/12 caracteres/);
+    expect(problemaPalavraPasse("111111111111")).toMatch(/demasiado fácil/);
+    expect(problemaPalavraPasse("abcabcabcabc")).toMatch(/demasiado fácil/);
+    expect(problemaPalavraPasse("palavra-passe-dos-testes-23")).toBeNull();
+    expect(problemaPalavraPasse("casa azul junto ao lago")).toBeNull();
+  });
+});

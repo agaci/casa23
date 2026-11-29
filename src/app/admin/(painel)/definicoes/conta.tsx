@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authCliente } from "@/auth/cliente";
+import { problemaPalavraPasse } from "@/auth/palavra-passe";
 import { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, CAMPO, CARTAO } from "@/components/painel/formato";
 
 type SessaoLista = { id: string; token: string; userAgent?: string | null; ipAddress?: string | null; updatedAt: Date | string };
@@ -16,7 +17,8 @@ export function Conta({ email }: { email: string }) {
 
   async function mudarPalavraPasse(form: FormData) {
     const nova = String(form.get("nova"));
-    if (nova.length < 12) return setMensagem("A nova palavra-passe tem de ter pelo menos 12 caracteres.");
+    const problema = problemaPalavraPasse(nova);
+    if (problema) return setMensagem(problema);
     const { error } = await authCliente.changePassword({
       currentPassword: String(form.get("actual")),
       newPassword: nova,

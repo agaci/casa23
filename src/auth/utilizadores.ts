@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import pg from "pg";
 import * as schema from "@/db/schema";
 import { criarAuth } from "./configuracao";
+import { problemaPalavraPasse } from "./palavra-passe";
 
 // Criação de utilizadores e reposição do segundo factor: só por comando no servidor (pnpm admin:*).
 
@@ -12,9 +13,8 @@ export async function criarProprietario(databaseUrl: string, email: string, nome
     const bd = drizzle({ client: pool, schema });
     const auth = criarAuth(bd as never, schema);
     const ctx = await auth.$context;
-    if (palavraPasse.length < ctx.password.config.minPasswordLength) {
-      throw new Error(`A palavra-passe tem de ter pelo menos ${ctx.password.config.minPasswordLength} caracteres.`);
-    }
+    const problema = problemaPalavraPasse(palavraPasse);
+    if (problema) throw new Error(problema);
     const [existe] = await bd.select().from(schema.utilizadores).where(eq(schema.utilizadores.email, email.toLowerCase()));
     if (existe) throw new Error(`Já existe um utilizador com o email ${email}.`);
     const utilizador = await ctx.internalAdapter.createUser({ email: email.toLowerCase(), name: nome, emailVerified: true, perfil: "proprietario" }, { method: "admin" });
