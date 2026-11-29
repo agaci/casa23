@@ -24,6 +24,7 @@ import {
   guardarReservas,
   guardarSiba,
   guardarTomFotos,
+  sincronizarAgora,
 } from "../accoes";
 import { Conta } from "./conta";
 import { EditorTom } from "./tom-fotos";
@@ -193,7 +194,10 @@ async function Conteudo() {
           </div>
 
           <div className="flex flex-col gap-2 border-t border-areia-clara pt-4">
-            <h3 className="font-bold">Últimas leituras</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-bold">Últimas leituras</h3>
+              {d.airbnbIcalUrl && <BotaoAccao accao={sincronizarAgora} texto="Sincronizar agora" />}
+            </div>
             {airbnb.leituras.length === 0 ? (
               <p className="text-texto-secundario">Ainda nenhuma.</p>
             ) : (
