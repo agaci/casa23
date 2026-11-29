@@ -16,8 +16,13 @@ command -v docker >/dev/null || erro "Docker não encontrado."
 [ -f .env ] || erro "Falta o .env (./scripts/servidor/gerar-env.sh; ver docs/07-publicacao.md)."
 grep -q "DOMINIO" .env && erro "O .env ainda tem DOMINIO por preencher."
 docker network inspect yourbox-network >/dev/null 2>&1 || erro "Não existe a rede Docker yourbox-network."
-dir_copias=$(grep -E '^BACKUP_DIR=' .env | cut -d= -f2-)
-[ -n "$dir_copias" ] && [ -d "$dir_copias" ] || erro "BACKUP_DIR ($dir_copias) não existe: montar o NAS primeiro."
+dir_copias=$(grep -E '^BACKUP_DIR=' .env | cut -d= -f2- || true)
+if [ -z "$dir_copias" ]; then
+  mkdir -p copias
+  echo -e "\033[1;33m[casa23]\033[0m Sem BACKUP_DIR: as cópias ficam em $(pwd)/copias, no disco do servidor. Passar para o NAS quando possível."
+else
+  [ -d "$dir_copias" ] || erro "BACKUP_DIR ($dir_copias) não existe: montar o NAS primeiro (ou deixar BACKUP_DIR vazio)."
+fi
 
 docker compose config --quiet || erro "compose.yaml ou .env inválidos (ver a mensagem acima)."
 

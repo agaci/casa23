@@ -130,7 +130,7 @@ services:
     restart: unless-stopped
     <<: [*endurecido, *registos]
 
-  # Cópia diária da base de dados, cifrada, para a pasta BACKUP_DIR (o NAS montado no WSL).
+  # Cópia diária da base de dados, cifrada, para a pasta BACKUP_DIR (o NAS montado no WSL; por omissão ./copias).
   backup:
     build:
       context: .
@@ -147,7 +147,8 @@ services:
       BACKUP_HORA: ${BACKUP_HORA:-04:15}
       TZ: Europe/Lisbon
     volumes:
-      - ${BACKUP_DIR:?Definir BACKUP_DIR no .env (pasta do NAS)}:/backups
+      # Sem BACKUP_DIR: pasta copias/ do projecto (no disco do servidor) até o NAS estar montado.
+      - ${BACKUP_DIR:-./copias}:/backups
     networks:
       - interna
     depends_on:

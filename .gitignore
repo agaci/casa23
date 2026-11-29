@@ -53,3 +53,6 @@ next-env.d.ts
 # repositório é público. Ficam só neste PC; o site usa as versões de public/fotos/ (sem metadados).
 /fotos/*
 !/fotos/fotos.json
+
+# Cópias de segurança no servidor enquanto não houver NAS (ver docs/07-publicacao.md).
+/copias/

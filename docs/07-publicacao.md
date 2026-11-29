@@ -57,7 +57,7 @@ nano .env                                      # SITE_URL, RESEND_API_KEY, EMAIL
 
 No `.env`:
 - `SITE_URL=https://casa23al.com` (já vem no modelo; sem barra no fim). É gravado na compilação: se mudar, voltar a publicar.
-- `BACKUP_DIR`: pasta do NAS montada no WSL (ex.: `/mnt/nas/casa23`). Tem de existir.
+- `BACKUP_DIR`: pasta do NAS montada no WSL (ex.: `/mnt/nas/casa23`). Vazio, as cópias ficam na pasta `copias/` do projecto (no disco do servidor) até o NAS estar montado (secção 5).
 - Copiar **SIBA_CHAVE** e **BACKUP_CHAVE** para um gestor de palavras-passe, fora do servidor. Sem a primeira, os dados do check-in não se lêem; sem a segunda, as cópias não se repõem.
 
 Publicar:
@@ -78,7 +78,11 @@ No primeiro login, o painel pede para activar o segundo factor (aplicação de a
 
 ## 2. Cloudflare
 
-1. **Domínio** `casa23al.com` no Cloudflare (DNS gerido lá).
+1. **Domínio** `casa23al.com` (registado no dominios.pt): basta passar a **gestão do DNS** para a Cloudflare; não é preciso transferir o registo.
+   - Cloudflare › Add a domain › `casa23al.com` › plano Free. A Cloudflare copia os registos DNS que já existam: confirmar a lista (sobretudo email, se houver: registos MX).
+   - A Cloudflare indica dois nameservers (`…ns.cloudflare.com`). No painel do dominios.pt, em Servidores DNS do domínio, trocar os actuais por esses dois.
+   - A mudança demora de minutos a 48 horas; a Cloudflare avisa por email quando o domínio fica activo.
+   - Até lá a Casa 23 pode ser instalada e ficar a correr no servidor (`publicar.sh` confirma a saúde por dentro); só não é visível de fora.
 2. **Túnel** (Zero Trust › Networks › Tunnels › o túnel existente › Public hostname › Add):
    - Hostname: `casa23al.com` (e `www.casa23al.com`, se se quiser, com redireccionamento para o principal);
    - Service: `HTTP` · `casa23-app:3000`.

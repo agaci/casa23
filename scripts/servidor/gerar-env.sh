@@ -27,6 +27,7 @@ sed \
   .env.producao.example > .env
 
 echo ".env criado (só o dono o pode ler). Falta preencher à mão:"
-grep -nE "DOMINIO|^RESEND_API_KEY=$|^BACKUP_DIR=$" .env || true
+grep -nE "DOMINIO|^RESEND_API_KEY=$" .env || true
+echo "(BACKUP_DIR vazio: as cópias ficam na pasta copias/ do projecto até o NAS estar montado.)"
 echo
 echo "IMPORTANTE: copiar SIBA_CHAVE e BACKUP_CHAVE para um gestor de palavras-passe, fora deste servidor."
