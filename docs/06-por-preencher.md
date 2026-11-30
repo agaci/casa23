@@ -148,3 +148,8 @@ Os valores em falta estão em `src/content/casa.ts` (`null`) e nos textos com "[
 - [ ] Como correm o nginx e o túnel (contentor ou sistema) e a rede Docker
 - [ ] Acesso ao NAS (pasta partilhada, SFTP ou outro)
 - [ ] Segunda cópia fora de casa
+
+## App instalável (2026-11-30)
+- [x] Site e painel instaláveis a partir do navegador (Android, computador; iPhone: Partilhar › Adicionar ao ecrã principal). Botão «Instalar» só no painel; ícone "23" provisório; sem lojas por agora
+- [ ] Mais tarde, se se quiser: Google Play (conta de programador, 25 USD; app que embrulha o site). App Store não recomendada
+- [ ] Trocar os ícones (`public/pwa/`, `public/painel/`) quando houver logótipo

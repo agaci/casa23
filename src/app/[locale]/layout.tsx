@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -7,6 +7,7 @@ import { Cabecalho } from "@/components/site/cabecalho";
 import { RESERVAR } from "@/components/site/ligacoes";
 import { EstiloFotos, PrecoDesde } from "@/components/site/dinamico";
 import { Rodape } from "@/components/site/rodape";
+import { RegistarSW } from "@/components/registar-sw";
 import { LINGUA, routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 import { fraunces, manrope } from "../fonts";
@@ -25,8 +26,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(siteUrl()),
     title: { default: t("title"), template: "%s · Casa 23" },
     description: t("description"),
+    // Instalável como app (manifesto e ícones em public/pwa; service worker em public/sw.js).
+    manifest: "/pwa/manifest.webmanifest",
+    appleWebApp: { capable: true, title: "Casa 23", statusBarStyle: "default" },
+    icons: { apple: "/pwa/icone-apple-180.png" },
   };
 }
+
+export const viewport: Viewport = { themeColor: "#f7f5f0" };
 
 export default async function SiteLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -65,6 +72,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[lo
             />
           </Suspense>
         </NextIntlClientProvider>
+        <RegistarSW />
       </body>
     </html>
   );

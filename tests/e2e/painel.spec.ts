@@ -232,6 +232,30 @@ test("titular, comodidades e regras do painel aparecem no site", async ({ page }
   });
 });
 
+test("painel como app: manifesto próprio e convite «Instalar» só quando o aparelho permite", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/painel/manifest.webmanifest");
+  await expect(page.locator("[data-instalar-app]")).toHaveCount(0);
+
+  // O navegador anuncia que pode instalar (Chrome/Edge): aparece o convite.
+  await page.evaluate(() => {
+    const e = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+      prompt: async () => {},
+      userChoice: Promise.resolve({ outcome: "dismissed" }),
+    });
+    window.dispatchEvent(e);
+  });
+  const convite = page.locator("[data-instalar-app]");
+  await expect(convite.getByRole("button", { name: "Instalar" })).toBeVisible();
+
+  // «Agora não» esconde-o neste aparelho, mesmo que o navegador volte a anunciar.
+  await convite.getByRole("button", { name: "Agora não" }).click();
+  await expect(convite).toHaveCount(0);
+  await page.reload();
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeinstallprompt")));
+  await expect(page.locator("[data-instalar-app]")).toHaveCount(0);
+});
+
 test("selo do Airbnb: esconder e mostrar a partir do painel", async ({ page }) => {
   await page.goto("/admin/definicoes");
   const selo = page.locator("[data-definicoes-selo]");

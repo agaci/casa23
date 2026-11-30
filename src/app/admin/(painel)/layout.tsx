@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { InstalarApp } from "@/components/painel/instalar-app";
 import { Navegacao } from "@/components/painel/navegacao";
 
 // Estrutura do painel. Cada página verifica a sessão no servidor (exigirProprietario) antes de mostrar
@@ -11,7 +12,10 @@ export default function PainelLayout({ children }: { children: React.ReactNode }
           <Navegacao />
         </Suspense>
       </div>
-      <main className="mx-auto w-full max-w-[1100px] px-4 pt-5 pb-28 md:px-8 md:pt-8 md:pb-12">{children}</main>
+      <main className="mx-auto w-full max-w-[1100px] px-4 pt-5 pb-28 md:px-8 md:pt-8 md:pb-12">
+        <InstalarApp />
+        {children}
+      </main>
     </div>
   );
 }

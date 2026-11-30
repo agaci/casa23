@@ -117,6 +117,33 @@ test("selo da classificação no Airbnb no topo, nos três idiomas", async ({ pa
   await expect(page.locator("[data-selo] a")).toHaveCount(0);
 });
 
+test("app: manifesto, service worker, página Sem ligação e nenhuma página guardada no aparelho", async ({ page, context, request }) => {
+  const manifesto = await (await request.get("/pwa/manifest.webmanifest")).json();
+  expect(manifesto).toMatchObject({ start_url: "/", scope: "/", display: "standalone" });
+  expect(manifesto.icons.map((i: { sizes: string }) => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
+
+  await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/pwa/manifest.webmanifest");
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.goto("/a-casa"); // já controlada pelo service worker: guarda fotografias e ficheiros fixos
+
+  await context.setOffline(true);
+  await page.goto("/experiencia").catch(() => {});
+  await expect(page.getByRole("heading", { name: "Sem ligação" })).toBeVisible();
+  await context.setOffline(false);
+
+  const guardados = await page.evaluate(async () => {
+    const caminhos: string[] = [];
+    for (const nome of await caches.keys()) {
+      const cache = await caches.open(nome);
+      for (const pedido of await cache.keys()) caminhos.push(new URL(pedido.url).pathname);
+    }
+    return caminhos;
+  });
+  expect(guardados).toContain("/pwa/sem-ligacao.html");
+  expect(guardados.filter((c) => !/^\/(_next\/static|fotos|mapa|pwa|painel)\//.test(c))).toEqual([]);
+});
+
 test("cookies: nenhum ao visitar; só o técnico do idioma ao mudar de idioma (política de privacidade)", async ({ page, context }) => {
   for (const url of ["/", "/a-casa", "/experiencia", "/reservar", "/termos", "/privacidade"]) await page.goto(url);
   expect((await context.cookies()).map((c) => c.name)).toEqual([]);

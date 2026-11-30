@@ -47,7 +47,11 @@ const nextConfig: NextConfig = {
         ].join("; "),
       });
     }
-    return [{ source: "/:path*", headers: cabecalhos }];
+    return [
+      { source: "/:path*", headers: cabecalhos },
+      // O navegador procura actualizações do service worker sem usar a cache HTTP.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
+    ];
   },
   experimental: {
     // 404 próprio (src/app/global-not-found.tsx) para endereços sem página.

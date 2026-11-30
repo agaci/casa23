@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Página "Sem ligação" da app (guardada pelo service worker, /sw.js). Mostrada quando falta a internet ou quando
+     o servidor da Casa 23 não responde. Sem recursos externos: tem de funcionar sem rede. -->
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Casa 23 · Sem ligação</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; background: #f7f5f0; color: #1d1f1c; font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 520px; margin: 0 auto; padding: 12vh 20px 48px; display: flex; flex-direction: column; gap: 28px; }
+      .marca { font: 500 26px/1.2 Georgia, serif; margin: 0; }
+      section { border-top: 1px solid #d9c7a7; padding-top: 18px; }
+      h1, h2 { font: 400 26px/1.2 Georgia, serif; margin: 0 0 8px; }
+      p { margin: 0; color: #4a4d47; }
+      button { margin-top: 8px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: #a4551f; color: #fff; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+      button:hover { background: #8f4719; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="marca">Casa 23</p>
+      <section lang="pt-PT">
+        <h1>Sem ligação</h1>
+        <p>Não foi possível chegar ao site da Casa 23. Confirme a ligação à internet e tente de novo daqui a pouco.</p>
+      </section>
+      <section lang="en">
+        <h2>No connection</h2>
+        <p>We couldn't reach the Casa 23 website. Check your internet connection and try again in a moment.</p>
+      </section>
+      <section lang="es">
+        <h2>Sin conexión</h2>
+        <p>No ha sido posible acceder al sitio de Casa 23. Compruebe la conexión a internet e inténtelo de nuevo en un momento.</p>
+      </section>
+      <button type="button" onclick="location.reload()">Tentar de novo · Try again · Reintentar</button>
+    </main>
+  </body>
+</html>
