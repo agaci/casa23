@@ -57,7 +57,7 @@
   "LaFora": {
     "titulo": "Outside",
     "aguaTitulo": "Water",
-    "aguaTexto": "The Tapada Grande river beach, a Blue Flag beach, was born from a reservoir built for the mine. Today it is a place for swimming and long late afternoons.",
+    "aguaTexto": "The Tapada Grande river beach, a Blue Flag beach named Europe's best inland beach at the World Travel Awards, was born from a reservoir built for the mine. Today it is a place for swimming and long late afternoons.",
     "minaTitulo": "Mine",
     "minaTexto": "The village still bears the marks of one of the great mining stories of the Alentejo, in the Iberian Pyrite Belt, mined since Antiquity.",
     "naturezaTitulo": "Nature",
@@ -208,7 +208,7 @@
     "partilhaTitulo": "Who it is shared with",
     "partilhaTexto": "Accommodation form details are reported to the Border and Foreigners Coordination Unit (UCFE), through the accommodation form system (SIBA), as required by law. Emails are sent through an email delivery provider (Resend). Requests to the website pass through Cloudflare, which protects and routes the traffic. The accountant receives the data needed for invoicing. Data is never sold or shared for advertising.",
     "cookiesTitulo": "Cookies",
-    "cookiesTexto": "This website does not use tracking or advertising cookies. It only uses one technical cookie, which lasts until you close the browser, to remember the language you chose.",
+    "cookiesTexto": "This website uses no tracking, analytics or advertising cookies, and loads no content from other websites. It only uses technical cookies that are essential for it to work, and therefore need no consent: NEXT_LOCALE, which remembers the language when you change it and lasts until you close the browser; and, only in the owner's management area, the login session cookies. Cloudflare, which protects the website, may set a security cookie (__cf_bm) to tell people apart from automated programs; it lasts 30 minutes and is not used for tracking.",
     "direitosTitulo": "Your rights",
     "direitosTexto": "You can ask to access, correct or delete your data using the contact details on this website. You can also lodge a complaint with the Portuguese data protection authority (CNPD)."
   },

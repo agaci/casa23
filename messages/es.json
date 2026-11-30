@@ -57,7 +57,7 @@
   "LaFora": {
     "titulo": "Fuera",
     "aguaTitulo": "Agua",
-    "aguaTexto": "La playa fluvial de la Tapada Grande, con Bandera Azul, nació de un embalse creado para la explotación minera. Hoy es lugar de baños y de atardeceres.",
+    "aguaTexto": "La playa fluvial de la Tapada Grande, con Bandera Azul y elegida la mejor playa interior de Europa en los World Travel Awards, nació de un embalse creado para la explotación minera. Hoy es lugar de baños y de atardeceres.",
     "minaTitulo": "Mina",
     "minaTexto": "El pueblo conserva las huellas de una de las grandes historias mineras del Alentejo, en la Faja Pirítica Ibérica, explotada desde la Antigüedad.",
     "naturezaTitulo": "Naturaleza",
@@ -208,7 +208,7 @@
     "partilhaTitulo": "Con quién se comparten",
     "partilhaTexto": "Los datos del boletín de alojamiento se comunican a la Unidad de Coordinación de Fronteras y Extranjeros (UCFE), a través del sistema de boletines de alojamiento (SIBA), por obligación legal. Los emails se envían a través de un proveedor de envío de email (Resend). Las peticiones al sitio pasan por Cloudflare, que protege y encamina el tráfico. El contable recibe los datos necesarios para la facturación. Los datos no se venden ni se ceden para publicidad.",
     "cookiesTitulo": "Cookies",
-    "cookiesTexto": "Esta web no usa cookies de seguimiento ni de publicidad. Solo usa una cookie técnica, que dura hasta cerrar el navegador, para recordar el idioma elegido.",
+    "cookiesTexto": "Este sitio no usa cookies de seguimiento, de estadística ni de publicidad, y no carga contenido de otros sitios. Solo usa cookies técnicas, imprescindibles para su funcionamiento, que por eso no requieren consentimiento: NEXT_LOCALE, que guarda el idioma cuando lo cambia y dura hasta cerrar el navegador; y, solo en el panel de gestión del titular, las cookies de la sesión iniciada. Cloudflare, que protege el sitio, puede guardar una cookie de seguridad (__cf_bm) para distinguir personas de programas automáticos; dura 30 minutos y no se usa para seguimiento.",
     "direitosTitulo": "Sus derechos",
     "direitosTexto": "Puede solicitar el acceso, la rectificación o la eliminación de sus datos a través de los contactos de esta web. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos (CNPD)."
   },

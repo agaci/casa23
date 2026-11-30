@@ -57,7 +57,7 @@
   "LaFora": {
     "titulo": "Lá fora",
     "aguaTitulo": "Água",
-    "aguaTexto": "A praia fluvial da Tapada Grande, com Bandeira Azul, nasceu de uma albufeira criada para a exploração mineira. Hoje é lugar de banhos e fins de tarde.",
+    "aguaTexto": "A praia fluvial da Tapada Grande, com Bandeira Azul e eleita a melhor praia interior da Europa nos World Travel Awards, nasceu de uma albufeira criada para a exploração mineira. Hoje é lugar de banhos e fins de tarde.",
     "minaTitulo": "Mina",
     "minaTexto": "A aldeia guarda as marcas de uma das grandes histórias mineiras do Alentejo, na Faixa Piritosa Ibérica, explorada desde a Antiguidade.",
     "naturezaTitulo": "Natureza",
@@ -208,7 +208,7 @@
     "partilhaTitulo": "Com quem são partilhados",
     "partilhaTexto": "Os dados do boletim de alojamento são comunicados à Unidade de Coordenação de Fronteiras e Estrangeiros (UCFE), através do Sistema de Informação de Boletins de Alojamento (SIBA), por obrigação legal. Os emails são enviados através de um prestador de envio de email (Resend). Os pedidos ao site passam pela Cloudflare, que protege e encaminha o tráfego. O contabilista recebe os dados necessários à faturação. Os dados não são vendidos nem cedidos para publicidade.",
     "cookiesTitulo": "Cookies",
-    "cookiesTexto": "Este site não usa cookies de seguimento nem de publicidade. Usa apenas um cookie técnico, que dura até fechar o navegador, para lembrar o idioma escolhido.",
+    "cookiesTexto": "Este site não usa cookies de seguimento, de estatística nem de publicidade, e não carrega conteúdo de outros sites. Usa só cookies técnicos, indispensáveis ao funcionamento, que por isso não pedem consentimento: NEXT_LOCALE, que guarda o idioma quando o muda e dura até fechar o navegador; e, apenas no painel de gestão do titular, os cookies da sessão iniciada. A Cloudflare, que protege o site, pode gravar um cookie de segurança (__cf_bm) para distinguir pessoas de programas automáticos; dura 30 minutos e não serve para seguimento.",
     "direitosTitulo": "Os seus direitos",
     "direitosTexto": "Pode pedir acesso, rectificação ou eliminação dos seus dados através dos contactos deste site. Também pode apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD)."
   },

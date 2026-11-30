@@ -117,6 +117,17 @@ test("selo da classificação no Airbnb no topo, nos três idiomas", async ({ pa
   await expect(page.locator("[data-selo] a")).toHaveCount(0);
 });
 
+test("cookies: nenhum ao visitar; só o técnico do idioma ao mudar de idioma (política de privacidade)", async ({ page, context }) => {
+  for (const url of ["/", "/a-casa", "/experiencia", "/reservar", "/termos", "/privacidade"]) await page.goto(url);
+  expect((await context.cookies()).map((c) => c.name)).toEqual([]);
+  await page.goto("/");
+  await page.getByRole("link", { name: /English/ }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(/\/en$/);
+  const cookies = await context.cookies();
+  expect(cookies.map((c) => c.name)).toEqual(["NEXT_LOCALE"]);
+  expect(cookies[0]!.expires).toBe(-1); // de sessão: apaga-se ao fechar o navegador
+});
+
 test("política de conteúdo (CSP) presente e sem bloqueios nas páginas principais", async ({ page }) => {
   const bloqueios: string[] = [];
   page.on("console", (m) => {

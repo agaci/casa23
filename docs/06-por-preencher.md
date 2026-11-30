@@ -97,7 +97,8 @@ Os valores em falta estão em `src/content/casa.ts` (`null`) e nos textos com "[
 
 - [x] Selo do Airbnb (2026-11-29): 5,0 · 23 avaliações · Favorito dos hóspedes · entre os 5% melhores · Anfitriã Superhost; sem ligação para o Airbnb. Actualizar os números no painel (Definições › Avaliações)
 - [x] Do anúncio e das avaliações (confirmado a 2026-11-29): piso térreo e mezanine, Bandeira Azul (2026), Faixa Piritosa Ibérica, Corte do Pinto, entrada autónoma sem chaves, ar condicionado em todas as divisões, boas-vindas e cortesia, serviços a pé e trilhos. Não usar "em frente à Tapada Pequena" (privacidade)
-- [ ] Bandeira Azul: confirmar todos os anos (o texto não diz o ano)
+- [x] Bandeira Azul todos os anos (confirmado a 2026-11-30); eleita a melhor praia interior da Europa nos World Travel Awards (categoria "Inland Beaches", 2025). Na "Praia Fluvial do Ano" 2026 ficou em 3.º (já foi 1.º): não citado, muda todos os anos
+- [x] Cookies: só técnicos (idioma ao mudar; sessão do painel), sem aviso de consentimento (Lei 41/2004, art. 5.º); política de privacidade actualizada; um teste falha se aparecer outro cookie
 - [ ] Qual das casas de banho tem duche (piso térreo ou mezanine)
 - [ ] Fotografias do anúncio que faltam no site: sala ampla com escadas e mezanine; placa "23"
 
